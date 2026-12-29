@@ -1,0 +1,24 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => window.VulcanApp && window.VulcanApp.GUI, null, { timeout: 20000 });
+await p.waitForTimeout(1200);
+const toasts = () => p.evaluate(() => [...document.querySelectorAll('.alertify .ajs-message, .alertify-notifier .ajs-message')].map((e) => e.textContent.trim()));
+const size = () => p.evaluate(() => [window.VulcanApp.Config.WIDTH, window.VulcanApp.Config.HEIGHT]);
+await p.evaluate(() => window.VulcanApp.GUI.modules['image/resize'].resize());
+await p.waitForTimeout(700);
+const values = await p.evaluate(() => ['pop_data_width', 'pop_data_height', 'pop_data_width_percent'].map((id) => { const e = document.getElementById(id); return e ? e.value : null; }));
+const dlg = await p.$('#popups .popup');
+const box = await dlg.boundingBox();
+await p.screenshot({ path: '/downloads/minipaint-vulcan/rings2-dark.png', clip: { x: box.x - 4, y: box.y - 4, width: Math.min(box.width + 8, 420), height: Math.min(box.height + 8, 300) } });
+const before = await size();
+await p.click('#popups .popup .buttons .button');
+await p.waitForTimeout(1500);
+const after = await size();
+const t1 = await toasts();
+// zoom on the switch and the radio, 4x device scale
+const sw = await p.evaluate(() => { const r = document.querySelector('.ss-track').getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+console.log(JSON.stringify({ values, before, after, toasts: t1 }, null, 1));
+await b.close();

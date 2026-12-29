@@ -1,0 +1,3709 @@
+/* ============================================================================
+   Observatório do Vulcão — "Vulcanic" theme + integrated top header
+   Theme: AMOLED black, orange/red ember accents, green for success,
+   glass panels, rounded (not square) corners.
+   ============================================================================ */
+
+:root{
+	--vo-header-h: 58px;
+	--vo-black: #0b0a09;
+	--vo-black-2: #100d0b;
+	--vo-ember: #ff4b1f;
+	--vo-ember-soft: #ff9b76;
+	--vo-ember-deep: #d03608;
+	--vo-green: #2fbf6b;
+	--vo-cream: #f8f5f0;
+	--vo-line: #453329;
+	--vo-ic: #30302e;
+	--vo-font: 'Inter Tight', 'Inter Tight Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ---------------------------------------------------------------- theme -- */
+body.theme-vulcan,
+body.theme-light{
+	color-scheme: dark;
+	--background: #0b0a09;
+	--text-color: #efeae2;
+	--text-color-muted: #a2968c;
+	--text-color-red: #ff6b5a;
+	--text-color-green: #2fbf6b;
+	--text-color-blue: #9fb8d8;
+	--link-color: #ff9b76;
+	--section-background-color: #100d0b;
+	--area-background-color: #171310;
+	--block-background-color: #12100e;
+	--header-background-color: #000000;
+	--button-background-color: #1b1512;
+	--button-background-color-hover: #2a1e18;
+	--button-background-color-active: #0f0c0a;
+	--button-shadow-color: rgba(0, 0, 0, 0.55);
+	--button-text-color-active: #ffb398;
+	--button-toggle-background-color: #3a2a22;
+	--button-toggle-background-color-hover: #4a352a;
+	--input-background-color: #0e0b09;
+	--input-background-color-hover: #17120f;
+	--input-text-color: #efeae2;
+	--input-border-color: #2b211b;
+	--input-border-color-active: #ff7847;
+	--input-group-border-color: #241b16;
+	--menu-background-color: #000000;
+	--menu-icons-filter: invert(0.82) sepia(0.12);
+	--menu-icons-filter-active: invert(1);
+	--menu-text-color: #e8e0d8;
+	--menu-dropdown-background-color: #12100e;
+	--menu-dropdown-border-color: #2b211b;
+	--menu-dropdown-text-color: #efeae2;
+	--menu-dropdown-text-muted-color: #a2968c;
+	--menu-dropdown-hover-background-color: #ff4b1f;
+	--menu-dropdown-hover-text-color: #140a06;
+	--menu-dropdown-divider-color: #2b211b;
+	--background-color-active: #ff4b1f;
+	--background-color-hover: #2a1e18;
+	--text-color-active: #140a06;
+	--border-color: #2b211b;
+	--scrollbar-track-color: #0b0a09;
+	--scrollbar-thumb-color: #33241c;
+	--mobile-menu-toggle-filter: invert(0.82) sepia(0.12);
+	--ruler-background-color: #12100e;
+	--ruler-color: #b9a99c;
+	--logo-filter: invert(0.9) sepia(0.2) saturate(2) hue-rotate(-15deg);
+	accent-color: var(--vo-ember);
+}
+
+/* glass + rounded: menus, panels and popups float over the black */
+body.theme-vulcan .main_menu > ul.menu_bar{
+	background: rgba(8, 7, 6, 0.92);
+	-webkit-backdrop-filter: blur(12px) saturate(1.15);
+	backdrop-filter: blur(12px) saturate(1.15);
+	border-bottom: 1px solid var(--vo-line);
+}
+body.theme-vulcan .submenu{
+	background: rgba(11, 10, 9, 0.94);
+	border-bottom: 1px solid var(--vo-line);
+}
+body.theme-vulcan .sidebar_left,
+body.theme-vulcan .sidebar_right{
+	background: rgba(12, 10, 9, 0.94);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+}
+body.theme-vulcan .main_menu > ul.menu_dropdown{
+	border: 1px solid var(--vo-line);
+	border-radius: 0 0 .55rem .55rem;
+	box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+	overflow: hidden;
+}
+body.theme-vulcan .block{
+	border-radius: .55rem;
+}
+body.theme-vulcan .attributes{
+	border-radius: .45rem;
+}
+body.theme-vulcan .status_bar{
+	background: #0d0b0a;
+	border-top: 1px solid var(--vo-line);
+}
+body.theme-vulcan .sidebar_left .item.active{
+	box-shadow: inset 2px 0 0 var(--vo-ember);
+}
+body.theme-vulcan ::-webkit-scrollbar-thumb:hover{
+	background: #4a2f22;
+}
+/* popups: solid ember-lit panel over the dimmed canvas */
+body.theme-vulcan #popups .popup{
+	background-color: #12100e;
+	border: 1px solid var(--vo-line);
+	border-radius: .7rem;
+	box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.55), 0 24px 60px rgba(0, 0, 0, 0.7);
+}
+body.theme-vulcan #popups .popup h2{
+	background-color: #171310;
+	border-bottom: 1px solid var(--vo-line);
+	border-radius: .7rem .7rem 0 0;
+	color: #ffffff;
+}
+body.theme-vulcan #popups .popup .buttons .button:first-child{
+	background: var(--vo-ember);
+	border-color: var(--vo-ember);
+	color: #140a06;
+	font-weight: 600;
+}
+body.theme-vulcan #popups .popup .buttons .button:first-child:hover{
+	background: #ff6b3f;
+}
+
+/* --------------------------------------------------- integrated header -- */
+.vo-header{
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--vo-header-h);
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 0 12px 0 14px;
+	margin: 0;
+	background: #000;
+	border-bottom: 1px solid #ffffff14;
+	z-index: 200;
+	font-family: var(--vo-font);
+	color: var(--vo-cream);
+	font-size: 13px;
+	line-height: 1.15;
+}
+.vo-header a{
+	color: inherit;
+	text-decoration: none;
+}
+.vo-brand{
+	display: flex;
+	align-items: center;
+	gap: 9px;
+	padding-right: 12px;
+	border-right: 1px solid #2a2a28;
+	min-width: 0;
+	height: 100%;
+}
+.vo-mark{
+	width: 24px;
+	height: 24px;
+	flex: 0 0 auto;
+	color: var(--vo-ember);
+	image-rendering: pixelated;
+}
+.vo-word{
+	display: block;
+	font-weight: 650;
+	letter-spacing: .01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 46vw;
+}
+.vo-word small{
+	display: block;
+	font-size: 9px;
+	font-weight: 500;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: #bdb3aa;
+	margin-top: 2px;
+}
+.vo-crumb{
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	color: #d3cac2;
+	white-space: nowrap;
+	min-width: 0;
+	overflow: hidden;
+}
+.vo-crumb b{
+	color: #fff;
+	font-weight: 600;
+}
+.vo-crumb .vo-sep{
+	opacity: .4;
+}
+.vo-word-short{
+	display: none;
+	font-weight: 650;
+	letter-spacing: .02em;
+	white-space: nowrap;
+}
+.vo-actions{
+	margin-left: auto;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex: 0 0 auto;
+}
+.vo-ic{
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--vo-ic);
+	color: #f9f2ec;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	text-decoration: none;
+}
+.vo-ic:hover{
+	background: #49423d;
+}
+.vo-ic svg{
+	width: 17px;
+	height: 17px;
+}
+.vo-ic.vo-accent{
+	background: #ff7847;
+	color: #20120c;
+}
+.vo-ic.vo-accent:hover{
+	background: #ff9569;
+}
+.vo-ic:focus-visible{
+	outline: 2px solid #ffd0a9;
+	outline-offset: 2px;
+}
+
+/* when the page around the app already shows the site header, this one steps aside:
+   the header height collapses to 0 and every offset follows it */
+body.vo-site-header{
+	--vo-header-h: 0px;
+}
+body.vo-site-header .vo-header{
+	display: none;
+}
+
+/* push the editor down, the header becomes the only top bar */
+body{
+	padding-top: calc(30px + var(--vo-header-h));
+}
+.wrapper{
+	top: calc(30px + var(--vo-header-h));
+}
+.main_menu{
+	top: var(--vo-header-h);
+}
+/* the small-screen tool/menu bar lives at the top too: keep it under the header */
+.mobile_menu{
+	top: var(--vo-header-h);
+}
+
+@media screen and (max-width: 700px), screen and (pointer: coarse) and (max-height: 520px){
+	:root{
+		--vo-header-h: 52px;
+	}
+	body{
+		padding-top: calc(50px + var(--vo-header-h));
+	}
+	.wrapper{
+		top: calc(50px + var(--vo-header-h));
+	}
+	.vo-word small{
+		display: none;
+	}
+	.vo-brand{
+		padding-right: 8px;
+		gap: 7px;
+	}
+	.vo-crumb{
+		font-size: 12px;
+	}
+	.vo-hide-mobile{
+		display: none;
+	}
+	.vo-ic{
+		width: 32px;
+		height: 32px;
+	}
+}
+
+@media screen and (max-width: 480px){
+	.vo-word{
+		display: none;
+	}
+	.vo-word-short{
+		display: inline;
+		font-size: 12.5px;
+	}
+	.vo-header{
+		gap: 8px;
+		padding: 0 10px;
+	}
+	.vo-brand{
+		padding-right: 8px;
+	}
+	.vo-crumb{
+		font-size: 11.5px;
+	}
+	.vo-actions{
+		gap: 4px;
+	}
+}
+
+@media (pointer: coarse) and (min-width: 701px){
+	body{
+		padding-top: calc(40px + var(--vo-header-h));
+	}
+	.wrapper{
+		top: calc(40px + var(--vo-header-h));
+	}
+}
+
+/* plugins dialog */
+.vo-plugin-about{
+	padding: 2px 0 8px;
+	color: var(--text-color-muted);
+	font-size: 12.5px;
+	line-height: 1.5;
+}
+.vo-plugin-about b{
+	color: var(--text-color);
+}
+.vo-plugin-about code{
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-size: 11.5px;
+	background: rgba(255, 75, 31, 0.12);
+	color: #ffb398;
+	padding: 1px 4px;
+	border-radius: 4px;
+}
+.vo-swatches{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 6px;
+}
+.vo-swatches span{
+	width: 26px;
+	height: 26px;
+	border-radius: 5px;
+	border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* ============================================================================
+   Glass material (Apple-like): layered translucency, hairline edge, inner light,
+   soft shadow. Same palette, new material. Desktop and phone.
+   ============================================================================ */
+
+body.theme-vulcan{
+	--vo-r-sm: 8px;
+	--vo-r: 12px;
+	--vo-r-lg: 18px;
+	--vo-glass: rgba(19, 15, 13, 0.88);
+	--vo-glass-solid: #14110f;
+	--vo-glass-line: rgba(255, 255, 255, 0.14);
+	--vo-glass-line-strong: rgba(255, 255, 255, 0.22);
+	--vo-glass-hi: rgba(255, 255, 255, 0.10);
+	--vo-glass-shadow: 0 1px 1px rgba(0, 0, 0, 0.45), 0 10px 28px rgba(0, 0, 0, 0.42);
+	--vo-glass-shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 64px rgba(0, 0, 0, 0.55);
+	--vo-focus-ring: 0 0 0 3px rgba(255, 75, 31, 0.28);
+	--menu-dropdown-hover-background-color: rgba(255, 75, 31, 0.16);
+	--menu-dropdown-hover-text-color: #ffd9c8;
+}
+
+/* ---------------------------------------------------------- menu bar + menus */
+body.theme-vulcan .main_menu > ul.menu_bar{
+	background: rgba(9, 8, 7, 0.62);
+	-webkit-backdrop-filter: blur(24px) saturate(1.7);
+	backdrop-filter: blur(24px) saturate(1.7);
+	border-bottom: 1px solid var(--vo-glass-line);
+	box-shadow: inset 0 1px 0 var(--vo-glass-hi);
+}
+body.theme-vulcan .main_menu > ul.menu_bar > li > a{
+	border-radius: var(--vo-r-sm);
+	transition: background .16s ease, color .16s ease;
+}
+body.theme-vulcan .main_menu > ul.menu_bar > li > a:hover,
+body.theme-vulcan .main_menu > ul.menu_bar > li > a[aria-expanded="true"]{
+	background: rgba(255, 75, 31, 0.16);
+	color: #ffd9c8;
+}
+body.theme-vulcan .main_menu > ul.menu_dropdown{
+	background: var(--vo-glass);
+	-webkit-backdrop-filter: blur(28px) saturate(1.7);
+	backdrop-filter: blur(28px) saturate(1.7);
+	border: 1px solid var(--vo-glass-line-strong);
+	border-radius: var(--vo-r);
+	padding: 6px;
+	box-shadow: var(--vo-glass-shadow-lg), inset 0 1px 0 var(--vo-glass-hi);
+}
+body.theme-vulcan .main_menu > ul.menu_dropdown > li > a{
+	border-radius: var(--vo-r-sm);
+	padding: 6px 10px;
+	transition: background .14s ease, color .14s ease;
+}
+body.theme-vulcan .main_menu > ul.menu_dropdown > li.divider,
+body.theme-vulcan .main_menu > ul.menu_dropdown .divider{
+	border-color: rgba(255, 255, 255, 0.07);
+	margin: 4px 6px;
+}
+
+/* ------------------------------------------------------------- attributes bar */
+/* no backdrop-filter here on purpose: it turns the bar into the containing block
+   for fixed children, which trapped the "More" popup inside the bar (clipped by
+   overflow and painted under the canvas). The bar is near-opaque glass anyway. */
+body.theme-vulcan .submenu{
+	background: var(--vo-glass);
+	border-bottom: 0;
+	margin: 6px 6px 2px;
+	border-radius: var(--vo-r);
+	border: 1px solid var(--vo-glass-line);
+	box-shadow: var(--vo-glass-shadow), inset 0 1px 0 var(--vo-glass-hi);
+	overflow: hidden;
+}
+/* the bar is transparent over the submenu glass: it must NOT keep a backdrop-filter
+   or overflow:hidden of its own, otherwise it becomes the containing block for the
+   fixed "More" popup and clips it inside the 38px strip (popup was invisible). */
+body.theme-vulcan .attributes{
+	background: transparent;
+	border-radius: var(--vo-r-sm);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	overflow: visible;
+}
+body.theme-vulcan .logo{
+	color: var(--vo-cream);
+}
+
+/* ---------------------------------------------------------------- tool rail */
+body.theme-vulcan .sidebar_left{
+	background: var(--vo-glass);
+	-webkit-backdrop-filter: blur(22px) saturate(1.6);
+	backdrop-filter: blur(22px) saturate(1.6);
+	border: 1px solid var(--vo-glass-line);
+	border-radius: var(--vo-r);
+	box-shadow: var(--vo-glass-shadow), inset 0 1px 0 var(--vo-glass-hi);
+	margin: 6px 6px 6px 6px;
+	padding: 4px;
+	gap: 0;
+}
+body.theme-vulcan .sidebar_left .item{
+	height: 32px;
+	width: 32px;
+	margin: 3px;
+	border-radius: var(--vo-r-sm);
+	background: rgba(255, 255, 255, 0.045);
+	transition: background .15s ease, box-shadow .15s ease, transform .15s ease;
+}
+body.theme-vulcan .sidebar_left .item:hover{
+	background: rgba(255, 255, 255, 0.1);
+	transform: translateY(-1px);
+}
+body.theme-vulcan .sidebar_left .item.active{
+	background: linear-gradient(180deg, #ff6a3d, #ff4b1f);
+	box-shadow: 0 4px 14px rgba(255, 75, 31, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+body.theme-vulcan .sidebar_left .item.active:after{
+	filter: none;
+}
+
+/* --------------------------------------------------------------- side panels */
+body.theme-vulcan .sidebar_right{
+	background: transparent;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	padding: 6px 6px 6px 0;
+	box-sizing: border-box;
+	min-width: 208px;
+}
+body.theme-vulcan .block{
+	background: var(--vo-glass);
+	-webkit-backdrop-filter: blur(22px) saturate(1.6);
+	backdrop-filter: blur(22px) saturate(1.6);
+	border: 1px solid var(--vo-glass-line);
+	border-radius: var(--vo-r);
+	box-shadow: var(--vo-glass-shadow), inset 0 1px 0 var(--vo-glass-hi);
+	margin-bottom: 8px;
+	overflow: hidden;
+}
+body.theme-vulcan .sidebar_right .block{
+	background: var(--vo-glass);
+	box-shadow: var(--vo-glass-shadow), inset 0 1px 0 var(--vo-glass-hi);
+	border-bottom: 1px solid var(--vo-glass-line);
+}
+body.theme-vulcan .block h2{
+	background: transparent;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+	border-radius: var(--vo-r) var(--vo-r) 0 0;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: .1em;
+	text-transform: uppercase;
+	color: var(--text-color-muted);
+	padding: 7px 10px;
+}
+body.theme-vulcan .block .content{
+	padding: 9px 10px;
+}
+body.theme-vulcan .block.toggled h2{
+	border-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- status bar */
+body.theme-vulcan .status_bar{
+	background: rgba(9, 8, 7, 0.62);
+	-webkit-backdrop-filter: blur(20px) saturate(1.6);
+	backdrop-filter: blur(20px) saturate(1.6);
+	border-top: 1px solid var(--vo-glass-line);
+	border-radius: var(--vo-r) var(--vo-r) 0 0;
+	box-shadow: inset 0 1px 0 var(--vo-glass-hi);
+	color: var(--text-color-muted);
+	font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------ buttons, inputs */
+body.theme-vulcan button,
+body.theme-vulcan input[type="button"],
+body.theme-vulcan .button{
+	background: rgba(255, 255, 255, 0.06);
+	border: 1px solid var(--vo-glass-line);
+	border-radius: var(--vo-r-sm);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+	color: var(--text-color);
+	transition: background .15s ease, border-color .15s ease, transform .1s ease, box-shadow .15s ease;
+}
+body.theme-vulcan button:hover,
+body.theme-vulcan input[type="button"]:hover,
+body.theme-vulcan .button:hover{
+	background: rgba(255, 255, 255, 0.11);
+	border-color: var(--vo-glass-line-strong);
+}
+body.theme-vulcan button:active,
+body.theme-vulcan .button:active{
+	transform: translateY(1px);
+	background: rgba(255, 255, 255, 0.05);
+}
+body.theme-vulcan button:focus-visible,
+body.theme-vulcan input:focus-visible,
+body.theme-vulcan select:focus-visible,
+body.theme-vulcan textarea:focus-visible,
+body.theme-vulcan .button:focus-visible{
+	outline: none;
+	box-shadow: var(--vo-focus-ring);
+	border-color: var(--vo-ember);
+}
+body.theme-vulcan input[type="text"],
+body.theme-vulcan input[type="number"],
+body.theme-vulcan select,
+body.theme-vulcan textarea{
+	background: rgba(0, 0, 0, 0.34);
+	border: 1px solid var(--vo-glass-line-strong);
+	border-radius: var(--vo-r-sm);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+	color: var(--vo-cream);
+	padding: 5px 8px;
+	transition: border-color .15s ease, box-shadow .15s ease;
+}
+body.theme-vulcan input[type="text"]:focus,
+body.theme-vulcan input[type="number"]:focus,
+body.theme-vulcan select:focus,
+body.theme-vulcan textarea:focus{
+	border-color: var(--vo-ember);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4), var(--vo-focus-ring);
+	outline: none;
+}
+
+/* sliders: thin track, white glass thumb */
+body.theme-vulcan input[type="range"]{
+	-webkit-appearance: none;
+	appearance: none;
+	background: transparent;
+	height: 18px;
+}
+body.theme-vulcan input[type="range"]::-webkit-slider-runnable-track{
+	height: 4px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.4);
+}
+body.theme-vulcan input[type="range"]::-webkit-slider-thumb{
+	-webkit-appearance: none;
+	width: 14px;
+	height: 14px;
+	margin-top: -5px;
+	border-radius: 50%;
+	background: linear-gradient(180deg, #ffffff, #e8e2da);
+	border: 1px solid rgba(0, 0, 0, 0.25);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+body.theme-vulcan input[type="range"]::-moz-range-track{
+	height: 4px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.14);
+}
+body.theme-vulcan input[type="range"]::-moz-range-thumb{
+	width: 13px;
+	height: 13px;
+	border-radius: 50%;
+	background: #ffffff;
+	border: 1px solid rgba(0, 0, 0, 0.25);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+}
+
+/* scrollbars */
+body.theme-vulcan ::-webkit-scrollbar{
+	width: 10px;
+	height: 10px;
+}
+body.theme-vulcan ::-webkit-scrollbar-track{
+	background: transparent;
+}
+body.theme-vulcan ::-webkit-scrollbar-thumb{
+	background: rgba(255, 255, 255, 0.14);
+	border-radius: 999px;
+	border: 2px solid transparent;
+	background-clip: padding-box;
+}
+body.theme-vulcan ::-webkit-scrollbar-thumb:hover{
+	background: rgba(255, 75, 31, 0.55);
+	background-clip: padding-box;
+}
+
+/* ------------------------------------------------------------------- popups */
+body.theme-vulcan #popups .popup{
+	background: rgba(18, 14, 12, 0.94);
+	-webkit-backdrop-filter: blur(30px) saturate(1.7);
+	backdrop-filter: blur(30px) saturate(1.7);
+	border: 1px solid var(--vo-glass-line-strong);
+	border-radius: var(--vo-r-lg);
+	box-shadow: 0 0 0 4000px rgba(0, 0, 0, 0.5), var(--vo-glass-shadow-lg), inset 0 1px 0 var(--vo-glass-hi);
+}
+body.theme-vulcan #popups .popup h2{
+	background: transparent;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+	border-radius: var(--vo-r-lg) var(--vo-r-lg) 0 0;
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: .01em;
+	color: #ffffff;
+	padding: 0 44px 0 16px;
+}
+body.theme-vulcan #popups .popup .buttons{
+	padding-top: 10px;
+}
+
+/* --------------------------------------------------------------- phone sheets */
+@media screen and (max-width: 700px), screen and (pointer: coarse) and (max-height: 520px){
+	body.theme-vulcan .mobile_menu{
+		background: rgba(9, 8, 7, 0.66);
+		-webkit-backdrop-filter: blur(24px) saturate(1.7);
+		backdrop-filter: blur(24px) saturate(1.7);
+		border-bottom: 1px solid var(--vo-glass-line);
+	}
+	body.theme-vulcan .mobile_menu button{
+		width: 44px;
+		height: 44px;
+		border-radius: var(--vo-r-sm);
+		margin: 3px 1px;
+	}
+	body.theme-vulcan .mobile_menu button[aria-expanded="true"]{
+		background: rgba(255, 75, 31, 0.18);
+	}
+	body.theme-vulcan .submenu{
+		margin: 4px 4px 0;
+	}
+	/* tools and panels become bottom sheets */
+	body.theme-vulcan .sidebar_left{
+		position: fixed;
+		inset: auto 0 0 0;
+		width: auto;
+		height: auto;
+		max-height: 58vh;
+		margin: 0;
+		padding: 14px 12px 22px;
+		writing-mode: horizontal-tb;
+		display: flex;
+		flex-direction: row;
+		flex-wrap: wrap;
+		align-content: flex-start;
+		background: rgba(16, 13, 11, 0.86);
+		-webkit-backdrop-filter: blur(30px) saturate(1.7);
+		backdrop-filter: blur(30px) saturate(1.7);
+		border: 1px solid var(--vo-glass-line-strong);
+		border-bottom: 0;
+		border-radius: var(--vo-r-lg) var(--vo-r-lg) 0 0;
+		box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--vo-glass-hi);
+		transform: translateY(103%);
+		visibility: hidden;
+		transition: transform .28s cubic-bezier(.32, .72, 0, 1), visibility .28s;
+		z-index: 160;
+		overflow-y: auto;
+	}
+	body.theme-vulcan .sidebar_left.active{
+		transform: none;
+		visibility: visible;
+		box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--vo-glass-hi);
+	}
+	body.theme-vulcan .sidebar_left .item{
+		width: 44px;
+		height: 44px;
+		margin: 4px;
+	}
+	body.theme-vulcan .sidebar_right{
+		position: fixed;
+		inset: auto 0 0 0;
+		width: auto;
+		height: 62vh;
+		right: 0;
+		padding: 14px 12px 22px;
+		background: rgba(16, 13, 11, 0.9);
+		-webkit-backdrop-filter: blur(30px) saturate(1.7);
+		backdrop-filter: blur(30px) saturate(1.7);
+		border: 1px solid var(--vo-glass-line-strong);
+		border-bottom: 0;
+		border-radius: var(--vo-r-lg) var(--vo-r-lg) 0 0;
+		box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.6), inset 0 1px 0 var(--vo-glass-hi);
+		transform: translateY(103%);
+		visibility: hidden;
+		transition: transform .28s cubic-bezier(.32, .72, 0, 1), visibility .28s;
+		z-index: 160;
+		overflow-y: auto;
+	}
+	body.theme-vulcan .sidebar_right.active{
+		transform: none;
+		visibility: visible;
+	}
+	body.theme-vulcan #popups .popup{
+		top: auto;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		width: auto;
+		max-width: none;
+		max-height: 88vh;
+		transform: none;
+		border-radius: var(--vo-r-lg) var(--vo-r-lg) 0 0;
+	}
+}
+
+/* phone sheets: full width, a grab handle, and colour controls that fit */
+@media screen and (max-width: 700px), screen and (pointer: coarse) and (max-height: 520px){
+	body.theme-vulcan .sidebar_left,
+	body.theme-vulcan .sidebar_right{
+		left: 0;
+		right: 0;
+		width: 100%;
+		box-sizing: border-box;
+	}
+	body.theme-vulcan .sidebar_right{
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		padding-top: 22px;
+	}
+	body.theme-vulcan .sidebar_right .block{
+		margin-bottom: 0;
+	}
+	body.theme-vulcan .sidebar_left::before,
+	body.theme-vulcan .sidebar_right::before{
+		content: '';
+		position: absolute;
+		top: 8px;
+		left: calc(50% - 20px);
+		width: 40px;
+		height: 4px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.22);
+	}
+	body.theme-vulcan .sidebar_left{
+		padding-top: 22px;
+	}
+	body.theme-vulcan .sidebar_resizer{
+		display: none;
+	}
+	body.theme-vulcan .ui_color_picker_gradient{
+		width: 100%;
+		max-width: 100%;
+	}
+	body.theme-vulcan .ui_color_picker_gradient .secondary_pick{
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+	body.theme-vulcan .ui_color_picker_gradient .primary_pick{
+		flex: 0 0 auto;
+	}
+	body.theme-vulcan #popups .popup{
+		padding: 3.4rem 0 1.2rem;
+	}
+	body.theme-vulcan #popups .popup h2{
+		height: 3.4rem;
+		line-height: 3.4rem;
+	}
+}
+
+@media screen and (max-width: 700px), screen and (pointer: coarse) and (max-height: 520px){
+	body.theme-vulcan #popups .popup{
+		padding-bottom: calc(1.1rem + env(safe-area-inset-bottom, 0px));
+	}
+	body.theme-vulcan #popups .popup .dialog_content{
+		padding-left: 16px;
+		padding-right: 16px;
+	}
+	body.theme-vulcan .status_bar{
+		padding-bottom: env(safe-area-inset-bottom, 0px);
+	}
+}
+
+/* ============================================================================
+   Phone chrome, second pass: one bar above the canvas, quick toolbar,
+   named and grouped tools, sheets that change height.
+   ============================================================================ */
+
+.vo-only-mobile{
+	display: none;
+}
+
+body.vo-phone{
+	padding-top: var(--vo-header-h) !important;
+}
+body.vo-phone .wrapper{
+	top: var(--vo-header-h) !important;
+}
+body.vo-phone .mobile_menu{
+	display: none !important;
+}
+body.vo-phone .main_menu{
+	height: 0 !important;
+	background: transparent !important;
+	top: var(--vo-header-h) !important;
+}
+body.vo-phone .main_menu > ul.menu_dropdown{
+	top: var(--vo-header-h) !important;
+	border-radius: 0 0 var(--vo-r) var(--vo-r);
+	max-height: calc(100vh - var(--vo-header-h) - 20px);
+}
+body.vo-phone .submenu{
+	margin: 4px 6px 0;
+	min-height: 38px;
+}
+body.vo-phone .submenu .logo{
+	display: none;
+}
+body.vo-phone .attributes{
+	min-height: 32px;
+	margin: 2px 4px;
+	padding: 2px 6px;
+}
+
+.vo-quickbar{
+	position: fixed;
+	left: 50%;
+	bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+	transform: translateX(-50%);
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 5px;
+	border-radius: 999px;
+	background: rgba(16, 13, 11, 0.8);
+	-webkit-backdrop-filter: blur(26px) saturate(1.7);
+	backdrop-filter: blur(26px) saturate(1.7);
+	border: 1px solid var(--vo-glass-line-strong);
+	box-shadow: var(--vo-glass-shadow-lg), inset 0 1px 0 var(--vo-glass-hi);
+	z-index: 150;
+}
+.vo-quick{
+	position: relative;
+	width: 42px;
+	height: 42px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #f2ece5;
+	display: grid;
+	place-items: center;
+}
+.vo-quick.vo-on{
+	background: linear-gradient(180deg, #ff6a3d, #ff4b1f);
+	color: #20120c;
+	box-shadow: 0 4px 14px rgba(255, 75, 31, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+.vo-quick-icon{
+	width: 21px;
+	height: 21px;
+	background-color: currentColor;
+	-webkit-mask-image: var(--vo-icon);
+	mask-image: var(--vo-icon);
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+}
+
+body.vo-phone .sidebar_left::before,
+body.vo-phone .sidebar_right::before{
+	display: none;
+}
+.vo-sheet-handle{
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: 24px;
+	cursor: pointer;
+	z-index: 2;
+}
+.vo-sheet-handle::after{
+	content: '';
+	position: absolute;
+	top: 9px;
+	left: calc(50% - 20px);
+	width: 40px;
+	height: 4px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.24);
+}
+body.vo-phone .sidebar_left.vo-h-tall{
+	height: 78vh !important;
+	max-height: 78vh !important;
+}
+body.vo-phone .sidebar_left.vo-h-full{
+	height: 92vh !important;
+	max-height: 92vh !important;
+}
+body.vo-phone .sidebar_right.vo-h-tall{
+	height: 78vh !important;
+}
+body.vo-phone .sidebar_right.vo-h-full{
+	height: 92vh !important;
+}
+body.vo-phone .sidebar_left{
+	padding-top: 26px;
+}
+body.vo-phone .sidebar_left .item{
+	width: calc(25% - 6px);
+	height: 62px;
+	margin: 3px;
+	position: relative;
+	background: rgba(255, 255, 255, 0.05);
+}
+body.vo-phone .sidebar_left .item:after{
+	background-size: 22px 22px;
+	background-position: center 10px;
+}
+body.vo-phone .vo-tool-name{
+	position: absolute;
+	left: 2px;
+	right: 2px;
+	bottom: 5px;
+	font-size: 9.5px;
+	line-height: 1.1;
+	text-align: center;
+	color: var(--text-color-muted);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	writing-mode: horizontal-tb;
+}
+body.vo-phone .sidebar_left .item.active .vo-tool-name{
+	color: #20120c;
+	font-weight: 600;
+}
+body.vo-phone .vo-tool-group{
+	flex: 0 0 100%;
+	font-size: 10px;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--text-color-muted);
+	margin: 12px 4px 2px;
+}
+body.vo-phone .sidebar_right{
+	padding-bottom: calc(26px + env(safe-area-inset-bottom, 0px));
+}
+
+/* ============================================================================
+   Windows: floating panels and dialogs are resizable, with a grip.
+   ============================================================================ */
+
+.vo-grip{
+	position: absolute;
+	right: 0;
+	bottom: 0;
+	width: 18px;
+	height: 18px;
+	z-index: 5;
+	touch-action: none;
+	opacity: .55;
+	background:
+		linear-gradient(135deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%) no-repeat 6px 6px / 12px 12px,
+		linear-gradient(135deg, transparent 46%, currentColor 46%, currentColor 54%, transparent 54%) no-repeat 0 0 / 18px 18px;
+	color: rgba(255, 255, 255, 0.55);
+}
+.vo-grip:hover{
+	opacity: 1;
+	color: rgba(255, 154, 118, 0.9);
+}
+body.theme-vulcan .floating_panels .block{
+	background: rgba(18, 14, 12, 0.94);
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 22px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 var(--vo-glass-hi);
+}
+body.theme-vulcan .floating_panels .block .content{
+	max-height: calc(100% - 30px);
+	overflow: auto;
+}
+
+/* dialogs as real windows: title bar, scrolling body, buttons at the bottom */
+body.theme-vulcan #popups .popup{
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: hidden;
+}
+body.theme-vulcan #popups .popup h2{
+	position: relative;
+	top: auto;
+	left: auto;
+	right: auto;
+	flex: 0 0 auto;
+	height: 3.6rem;
+	line-height: 3.6rem;
+	cursor: move;
+}
+body.theme-vulcan #popups .popup .dialog_content{
+	flex: 1 1 auto;
+	min-height: 0;
+	max-height: none;
+	overflow: auto;
+	padding: 12px 16px;
+}
+body.theme-vulcan #popups .popup .buttons{
+	flex: 0 0 auto;
+	padding: 10px 16px 14px;
+	margin: 0;
+	border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+body.theme-vulcan #popups .popup .close{
+	top: .6rem;
+	right: .8rem;
+}
+
+@media screen and (max-width: 700px), screen and (pointer: coarse) and (max-height: 520px){
+	.vo-only-mobile{
+		display: inline-flex;
+	}
+	.vo-hide-mobile{
+		display: none !important;
+	}
+}
+
+/* ============================================================================
+   Phone docks: menus on top, tool families at the bottom, canvas between.
+   ============================================================================ */
+
+body.vo-phone{
+	padding-top: calc(var(--vo-header-h) + 44px) !important;
+}
+body.vo-phone .wrapper{
+	top: calc(var(--vo-header-h) + 44px) !important;
+}
+body.vo-phone .main_menu > ul.menu_dropdown{
+	top: calc(var(--vo-header-h) + 44px) !important;
+	max-height: calc(100vh - var(--vo-header-h) - 64px);
+}
+body.vo-phone #vo_tools,
+body.vo-phone #vo_menu{
+	display: none !important;
+}
+
+.vo-dock{
+	position: fixed;
+	z-index: 150;
+	display: flex;
+	align-items: center;
+}
+.vo-topdock{
+	top: var(--vo-header-h);
+	left: 0;
+	right: 0;
+	height: 44px;
+	padding: 0 8px;
+	gap: 2px;
+	overflow-x: auto;
+	overflow-y: hidden;
+	background: rgba(9, 8, 7, 0.66);
+	-webkit-backdrop-filter: blur(24px) saturate(1.7);
+	backdrop-filter: blur(24px) saturate(1.7);
+	border-bottom: 1px solid var(--vo-glass-line);
+	scrollbar-width: none;
+}
+.vo-topdock::-webkit-scrollbar{
+	display: none;
+}
+.vo-tab{
+	flex: 0 0 auto;
+	height: 32px;
+	padding: 0 13px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: var(--text-color-muted);
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+.vo-tab:active{
+	background: rgba(255, 75, 31, 0.18);
+	color: #ffd9c8;
+}
+.vo-tab-tools{
+	background: linear-gradient(180deg, #ff6a3d, #ff4b1f);
+	color: #20120c;
+	font-weight: 600;
+	box-shadow: 0 3px 12px rgba(255, 75, 31, 0.35);
+}
+
+.vo-bottomdock{
+	bottom: calc(30px + env(safe-area-inset-bottom, 0px));
+	left: 50%;
+	transform: translateX(-50%);
+	width: calc(100% - 20px);
+	max-width: 430px;
+	justify-content: space-between;
+	gap: 2px;
+	padding: 6px;
+	border-radius: 22px;
+	background: rgba(16, 13, 11, 0.88);
+	-webkit-backdrop-filter: blur(26px) saturate(1.7);
+	backdrop-filter: blur(26px) saturate(1.7);
+	border: 1px solid var(--vo-glass-line-strong);
+	box-shadow: var(--vo-glass-shadow-lg), inset 0 1px 0 var(--vo-glass-hi);
+}
+.vo-family{
+	flex: 1 1 0;
+	min-width: 0;
+	height: 50px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	padding: 0;
+	border: 0;
+	border-radius: 16px;
+	background: transparent;
+	color: #e8e0d8;
+}
+.vo-family.vo-on{
+	background: rgba(255, 75, 31, 0.2);
+	color: #ffd9c8;
+}
+.vo-family-icon{
+	width: 20px;
+	height: 20px;
+	background-color: currentColor;
+	-webkit-mask-image: var(--vo-icon);
+	mask-image: var(--vo-icon);
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+}
+.vo-family-name{
+	font-size: 9.5px;
+	line-height: 1.1;
+	letter-spacing: .01em;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 100%;
+}
+.vo-family-all .vo-family-name{
+	font-size: 11px;
+}
+
+body.vo-phone .sidebar_left .item.vo-filtered-out,
+body.vo-phone .vo-tool-group.vo-filtered-out{
+	display: none;
+}
+
+body.vo-phone .status_bar{
+	padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.vo-phone .vo-family-name{
+	font-size: 10px;
+}
+body.vo-phone .vo-family{
+	height: 52px;
+	gap: 4px;
+}
+body.vo-phone .vo-family-all{
+	flex: 0 0 54px;
+}
+
+body.vo-phone .main_menu.open > ul.menu_bar{
+	top: calc(var(--vo-header-h) + 44px) !important;
+	max-height: calc(100vh - var(--vo-header-h) - 64px);
+	border-radius: 0 0 var(--vo-r) var(--vo-r);
+	box-shadow: var(--vo-glass-shadow-lg);
+}
+body.vo-phone .main_menu > ul.menu_bar{
+	background: rgba(18, 14, 12, 0.96);
+	-webkit-backdrop-filter: blur(26px) saturate(1.7);
+	backdrop-filter: blur(26px) saturate(1.7);
+}
+
+/* ---- phone fixes from the review pass ---- */
+body.vo-phone .status_bar{
+	display: none;
+}
+body.vo-phone .vo-bottomdock{
+	bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+	z-index: 190;
+}
+body.vo-phone .sidebar_left{
+	padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+	max-height: 66vh;
+}
+body.vo-phone .sidebar_right{
+	padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+}
+body.vo-phone .attributes{
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	margin: 0;
+	padding: 2px 4px;
+}
+body.vo-phone .submenu{
+	box-shadow: var(--vo-glass-shadow);
+}
+/* dialogs: controls are fingers, not cursors */
+body.vo-phone #popups .popup button,
+body.vo-phone #popups .popup input[type="button"],
+body.vo-phone #popups .popup select{
+	min-height: 40px;
+}
+body.vo-phone #popups .popup input[type="text"],
+body.vo-phone #popups .popup input[type="number"],
+body.vo-phone #popups .popup textarea{
+	min-height: 40px;
+	font-size: 15px;
+}
+body.vo-phone #popups .popup .buttons button{
+	min-width: 96px;
+}
+
+/* ---- phone design pass 2 ---- */
+body.vo-phone{padding-top: calc(var(--vo-header-h) + 40px) !important}
+body.vo-phone .wrapper{top: calc(var(--vo-header-h) + 40px) !important}
+body.vo-phone .vo-topdock{height: 40px; padding: 0 10px; gap: 6px; border-bottom: 0; background: rgba(9,8,7,.72)}
+body.vo-phone .vo-tab{height: 28px; padding: 0 11px; font-size: 13px; font-weight: 500; color: #d3cbc2; letter-spacing: .01em; background: transparent}
+body.vo-phone .vo-tab:active{background: rgba(255,75,31,.16); color: #ffd9c8}
+body.vo-phone .vo-tab-tools{height: 28px; padding: 0 13px; font-size: 13px}
+body.vo-phone .vo-tab-more{margin-left: auto; padding: 0 6px; color: #ffb398; font-weight: 600}
+body.vo-phone .submenu{position: fixed; left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); z-index: 185; margin: 0; min-height: 40px; border-radius: 999px; padding: 0 6px; box-shadow: var(--vo-glass-shadow-lg), inset 0 1px 0 var(--vo-glass-hi)}
+body.vo-phone .attributes{min-height: 38px; padding: 2px 4px}
+body.vo-phone .vo-bottomdock{bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border-radius: 24px; padding: 6px 8px; gap: 0}
+body.vo-phone .vo-family{background: transparent; border: 0; box-shadow: none; border-radius: 18px; height: 56px; gap: 5px}
+body.vo-phone .vo-family.vo-on{background: rgba(255,75,31,.18); color: #ffd9c8}
+body.vo-phone .vo-family-name{font-size: 11px; font-weight: 500; color: #cdc4ba}
+body.vo-phone .vo-family.vo-on .vo-family-name{color: #ffd9c8; font-weight: 600}
+body.vo-phone .vo-family-icon{width: 22px; height: 22px}
+body.vo-phone .sidebar_left{bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; left: 8px; right: 8px; width: auto; max-height: 62vh; padding: 0 10px 14px; border-radius: 22px; border: 1px solid var(--vo-glass-line-strong); transform: translateY(calc(100% + 90px)); transition: transform .34s cubic-bezier(.32,.72,0,1), opacity .28s ease; opacity: 0}
+body.vo-phone .sidebar_left.active{transform: none; opacity: 1}
+body.vo-phone .sidebar_right{bottom: calc(80px + env(safe-area-inset-bottom, 0px)) !important; left: 8px; right: 8px; width: auto; border-radius: 22px; transform: translateY(calc(100% + 90px)); transition: transform .34s cubic-bezier(.32,.72,0,1), opacity .28s ease; opacity: 0}
+body.vo-phone .sidebar_right.active{transform: none; opacity: 1}
+body.vo-phone .vo-sheet-head{position: sticky; top: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 4px 10px; margin-bottom: 6px; background: linear-gradient(180deg, rgba(18,14,12,.98), rgba(18,14,12,.86)); border-bottom: 1px solid rgba(255,255,255,.07)}
+body.vo-phone .vo-sheet-title{font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #f4eee7}
+body.vo-phone .vo-sheet-close{width: 32px; height: 32px; min-height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid var(--vo-glass-line); color: #f2ece5; font-size: 18px; line-height: 1; padding: 0}
+body.vo-phone .vo-tool-group{margin: 14px 4px 4px; font-size: 10.5px; color: #a89d93}
+body.vo-phone .sidebar_left .item{width: calc(25% - 6px); height: 64px; background: rgba(255,255,255,.045); border-radius: 14px}
+body.vo-phone .vo-tool-name{font-size: 10.5px; color: #cdc4ba}
+
+body.vo-phone .vo-sheet-head{
+	flex: 0 0 100%;
+}
+body.vo-phone .sidebar_left,
+body.vo-phone .sidebar_right{
+	z-index: 200;
+}
+body.vo-phone.vo-sheet-open .submenu{
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .2s ease;
+}
+body.vo-phone .submenu{
+	transition: opacity .2s ease;
+}
+
+/* ---- narrow phones: keep all five tabs on screen (360px) ---- */
+@media (max-width: 400px){
+	body.vo-phone .vo-topdock{padding: 0 8px; gap: 4px}
+	body.vo-phone .vo-tab{padding: 0 9px; font-size: 12px; letter-spacing: 0}
+	body.vo-phone .vo-tab-tools{padding: 0 11px; font-size: 12px}
+	body.vo-phone .vo-tab-more{padding: 0 8px; font-size: 12px}
+}
+
+
+/* ---- phone design pass 3: tool sheet as a card grid, options pill with a subject ---- */
+body.vo-phone .sidebar_left{
+	writing-mode: horizontal-tb;
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 8px;
+	padding: 0 12px calc(14px + env(safe-area-inset-bottom, 0px));
+	align-content: start;
+	max-height: 58vh;
+	overflow-y: auto;
+}
+body.vo-phone .sidebar_left .vo-sheet-head{
+	grid-column: 1 / -1;
+	margin: 0 -12px 2px;
+	padding: 12px 14px 10px;
+}
+body.vo-phone .sidebar_left .vo-sheet-title{
+	font-size: 14px;
+	letter-spacing: .01em;
+}
+body.vo-phone .sidebar_left .item{
+	writing-mode: horizontal-tb;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	width: auto;
+	height: 68px;
+	margin: 0;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.045);
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	overflow: visible;
+}
+body.vo-phone .sidebar_left .item:after{
+	position: static;
+	display: block;
+	width: 22px;
+	height: 22px;
+	background-size: 22px 22px;
+	background-position: center center;
+	opacity: 0.95;
+}
+body.vo-phone .sidebar_left .item:active{
+	background: rgba(255, 255, 255, 0.1);
+}
+body.vo-phone .sidebar_left .item.active{
+	background: rgba(255, 75, 31, 0.16);
+	border-color: rgba(255, 75, 31, 0.55);
+	box-shadow: 0 4px 14px rgba(255, 75, 31, 0.18);
+}
+body.vo-phone .vo-tool-name{
+	max-width: 100%;
+	padding: 0 2px;
+	font-size: 11px;
+	line-height: 1.15;
+	text-align: center;
+	color: #d7cfc6;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+body.vo-phone .sidebar_left .item.active .vo-tool-name{
+	color: #ffd9c8;
+	font-weight: 600;
+}
+body.vo-phone .vo-tool-group{
+	grid-column: 1 / -1;
+	margin: 12px 0 0;
+	font-size: 10px;
+	font-weight: 600;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: #9c9187;
+}
+
+/* options pill: a subject on the left, its controls on the right */
+body.vo-phone .submenu{
+	left: 10px;
+	right: 10px;
+	bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+	height: 48px;
+	padding: 0 10px;
+	border-radius: 18px;
+	background: rgba(14, 11, 10, 0.94);
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+}
+body.vo-phone .submenu .attributes{
+	width: 100%;
+	margin: 0 !important;
+	padding: 0;
+	min-height: 0;
+	gap: 12px;
+	align-items: center;
+	background: transparent;
+}
+body.vo-phone .attributes::before{
+	content: attr(data-tool);
+	flex: none;
+	margin-right: 2px;
+	padding-right: 10px;
+	border-right: 1px solid rgba(255, 255, 255, 0.12);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: #ff8a5c;
+	line-height: 20px;
+}
+body.vo-phone .attributes .item{
+	margin-right: 0;
+	gap: 6px;
+}
+body.vo-phone .attributes .item > label{
+	margin: 0;
+	font-size: 10px;
+	letter-spacing: .05em;
+	text-transform: uppercase;
+	color: #a89d93;
+}
+body.vo-phone .attributes select,
+body.vo-phone .attributes input[type="text"],
+body.vo-phone .attributes input[type="number"]{
+	height: 30px;
+	min-height: 30px;
+	padding: 0 8px;
+	font-size: 12px;
+	color: #efeae2;
+	background: rgba(255, 255, 255, 0.07);
+	border: 1px solid rgba(255, 255, 255, 0.09);
+	border-radius: 10px;
+}
+body.vo-phone .attributes input[type="color"]{
+	width: 30px;
+	height: 30px;
+	border-radius: 9px;
+	border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* ============================================================================
+   whole-UI pass: type scale, icons, canvas presentation, controls
+   ============================================================================ */
+body, button, input, select, textarea{
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+body.vo-phone .sidebar_left{
+	height: auto;
+	max-height: 62vh;
+	padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+/* dot grid behind the document, so the empty area reads as a workbench */
+body.vo-phone #middle_area,
+body.vo-phone .middle_area{
+	background-color: #080706 !important;
+	/* dot grid as an svg tile: chrome does not paint tiny radial-gradient tiles here */
+	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18'><circle cx='2' cy='2' r='1.1' fill='%23efeae2' fill-opacity='0.17'/></svg>") !important;
+	background-size: 18px 18px !important;
+	background-repeat: repeat !important;
+	background-position: 0 0 !important;
+}
+body.vo-phone .canvas_wrapper canvas,
+body.vo-phone #canvas_minipaint{
+	box-shadow: 0 18px 44px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+/* options pill: the preset select never clips */
+body.vo-phone .attributes select{
+	max-width: 116px;
+	text-overflow: ellipsis;
+}
+body.vo-phone .attributes::-webkit-scrollbar{
+	display: none;
+}
+
+/* options pill: the "more" control stays reachable while the controls scroll */
+body.vo-phone .attributes .more_popup{
+	position: sticky;
+	right: 0;
+	margin-left: auto;
+	padding-left: 10px;
+	background: linear-gradient(90deg, rgba(14, 11, 10, 0) 0, rgba(14, 11, 10, 0.98) 22%);
+	box-shadow: none;
+}
+body.vo-phone .attributes .more_popup > button{
+	height: 30px;
+	padding: 0 12px;
+	border-radius: 10px;
+	background: rgba(255, 75, 31, 0.16);
+	border: 1px solid rgba(255, 75, 31, 0.4);
+	color: #ffd9c8;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+/* active tool icon must stay bright on the orange card */
+body.vo-phone .sidebar_left .item.active:after{
+	filter: brightness(0) invert(1);
+	opacity: 1;
+}
+body.vo-phone .vo-tool-group.vo-empty{display: none !important}
+body.vo-phone .attributes.vo-empty-pill::before{display: none}
+body.vo-phone .submenu.vo-empty-pill{display: none}
+
+/* ============================================================================
+   Assets panel: one search across the open libraries
+   ============================================================================ */
+.vo-assets{
+	position: fixed;
+	inset: 0;
+	z-index: 400;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: rgba(4, 3, 3, 0.66);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+.vo-assets.vo-open{
+	display: flex;
+}
+.vo-assets-panel{
+	display: flex;
+	flex-direction: column;
+	width: min(880px, calc(100vw - 32px));
+	height: min(640px, calc(100vh - 48px));
+	border-radius: 20px;
+	border: 1px solid var(--vo-glass-line-strong);
+	background: linear-gradient(180deg, rgba(20, 15, 13, 0.98), rgba(12, 10, 9, 0.98));
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+	overflow: hidden;
+}
+.vo-assets-head{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	padding: 14px 16px 10px;
+}
+.vo-assets-title{
+	font-size: 15px;
+	font-weight: 600;
+	letter-spacing: .01em;
+	color: #f4eee7;
+}
+.vo-assets-close{
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	border: 1px solid var(--vo-glass-line);
+	background: rgba(255, 255, 255, 0.07);
+	color: #f2ece5;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+.vo-assets-tabs{
+	display: flex;
+	gap: 6px;
+	padding: 0 16px 10px;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+.vo-assets-tabs::-webkit-scrollbar{display: none}
+.vo-assets-tab{
+	flex: none;
+	height: 30px;
+	padding: 0 12px;
+	border-radius: 999px;
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	background: rgba(255, 255, 255, 0.04);
+	color: #cdc4ba;
+	font-size: 12px;
+	cursor: pointer;
+}
+.vo-assets-tab.vo-on{
+	background: linear-gradient(180deg, #ff6a3d, #ff4b1f);
+	border-color: transparent;
+	color: #20120c;
+	font-weight: 600;
+}
+.vo-assets-controls{
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	padding: 0 16px 8px;
+	flex-wrap: wrap;
+}
+.vo-assets-search{
+	flex: 1 1 240px;
+	height: 36px;
+	padding: 0 12px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.05);
+	color: #efeae2;
+	font-size: 13px;
+}
+.vo-assets-toggle{
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-size: 12px;
+	color: #b3a89d;
+	cursor: pointer;
+}
+.vo-assets-status{
+	padding: 0 16px 8px;
+	font-size: 11.5px;
+	color: #9c9187;
+}
+.vo-assets-grid{
+	flex: 1;
+	overflow-y: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+	gap: 10px;
+	padding: 4px 16px 16px;
+}
+.vo-asset{
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 8px;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	background: rgba(255, 255, 255, 0.04);
+	cursor: pointer;
+	text-align: left;
+}
+.vo-asset:hover{
+	border-color: rgba(255, 75, 31, 0.5);
+	background: rgba(255, 75, 31, 0.1);
+}
+.vo-asset.vo-busy{
+	opacity: .5;
+}
+.vo-asset-thumb{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 64px;
+	border-radius: 10px;
+	background: rgba(0, 0, 0, 0.35);
+	overflow: hidden;
+}
+.vo-asset-thumb img{
+	max-width: 100%;
+	max-height: 64px;
+	object-fit: contain;
+}
+.vo-asset-meta{
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+.vo-asset-name{
+	font-size: 11px;
+	color: #e6ded5;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.vo-asset-license{
+	font-size: 9.5px;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: #c58b6f;
+}
+.vo-asset-license.vo-free{
+	color: #6ed69a;
+}
+.vo-assets-empty{
+	grid-column: 1 / -1;
+	padding: 30px 0;
+	text-align: center;
+	color: #9c9187;
+	font-size: 12.5px;
+}
+
+/* phone: full-height sheet */
+@media screen and (max-width: 700px){
+	.vo-assets{
+		align-items: flex-end;
+	}
+	.vo-assets-panel{
+		width: 100%;
+		height: 88vh;
+		border-radius: 20px 20px 0 0;
+	}
+	.vo-assets-grid{
+		grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+		padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+	}
+	.vo-asset{height: 92px}
+}
+
+/* ============================================================================
+   Python panel (and the shared panel frame the plugin section will reuse)
+   ============================================================================ */
+.vo-python{
+	position: fixed;
+	inset: 0;
+	z-index: 400;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: rgba(4, 3, 3, 0.66);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+.vo-python.vo-open{display: flex}
+.vo-python-panel{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: min(760px, calc(100vw - 32px));
+	height: min(560px, calc(100vh - 48px));
+	padding: 14px 16px 16px;
+	border-radius: 20px;
+	border: 1px solid var(--vo-glass-line-strong);
+	background: linear-gradient(180deg, rgba(20, 15, 13, 0.98), rgba(12, 10, 9, 0.98));
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+}
+.vo-panel-head{
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+}
+.vo-panel-title{
+	font-size: 15px;
+	font-weight: 600;
+	color: #f4eee7;
+}
+.vo-panel-close{
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	border: 1px solid var(--vo-glass-line);
+	background: rgba(255, 255, 255, 0.07);
+	color: #f2ece5;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+}
+.vo-python-note{
+	font-size: 12px;
+	color: #a89d93;
+}
+.vo-python-note code{
+	color: #ffb398;
+	font-size: 11.5px;
+}
+.vo-python-code{
+	flex: 1;
+	min-height: 180px;
+	padding: 12px;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	background: rgba(0, 0, 0, 0.45);
+	color: #efeae2;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12.5px;
+	line-height: 1.5;
+	resize: none;
+}
+.vo-python-actions{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.vo-python-run{
+	height: 34px;
+	padding: 0 18px;
+	border: 0;
+	border-radius: 12px;
+	background: linear-gradient(180deg, #ff6a3d, #ff4b1f);
+	color: #20120c;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.vo-python-run.vo-busy{
+	opacity: 1;
+	cursor: progress;
+	background: linear-gradient(180deg, #b2542c, #8a3d20);
+	color: #ffe9df;
+}
+.vo-python-sample{
+	height: 34px;
+	padding: 0 14px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.1);
+	background: rgba(255, 255, 255, 0.05);
+	color: #cdc4ba;
+	font-size: 12.5px;
+	cursor: pointer;
+}
+.vo-python-status{
+	font-size: 11.5px;
+	color: #9c9187;
+}
+.vo-python-out{
+	flex: 0 0 auto;
+	max-height: 140px;
+	overflow: auto;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 12px;
+	background: rgba(0, 0, 0, 0.35);
+	color: #e6a08a;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 11.5px;
+	white-space: pre-wrap;
+}
+.vo-python-out:empty{display: none}
+
+@media screen and (max-width: 700px){
+	.vo-python{align-items: flex-end}
+	.vo-python-panel{
+		width: 100%;
+		height: 90vh;
+		border-radius: 20px 20px 0 0;
+		padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	}
+}
+.vo-python-gimp{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: #b3a89d;
+	cursor: pointer;
+}
+
+/* ============================================================================
+   Plugins shelf
+   ============================================================================ */
+.vo-plugins{
+	position: fixed;
+	inset: 0;
+	z-index: 400;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	background: rgba(4, 3, 3, 0.66);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+.vo-plugins.vo-open{display: flex}
+.vo-plugins-panel{
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	width: min(880px, calc(100vw - 32px));
+	height: min(620px, calc(100vh - 48px));
+	padding: 14px 16px 16px;
+	border-radius: 20px;
+	border: 1px solid var(--vo-glass-line-strong);
+	background: linear-gradient(180deg, rgba(20, 15, 13, 0.98), rgba(12, 10, 9, 0.98));
+	box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+	overflow: hidden;
+}
+.vo-plugins-note{
+	font-size: 12px;
+	line-height: 1.45;
+	color: #a89d93;
+}
+.vo-plugins-actions{
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.vo-plugins-install{
+	height: 32px;
+	padding: 0 14px;
+	border-radius: 11px;
+	border: 1px solid rgba(255, 75, 31, 0.4);
+	background: rgba(255, 75, 31, 0.14);
+	color: #ffd9c8;
+	font-size: 12.5px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.vo-plugins-status{
+	font-size: 11.5px;
+	color: #9c9187;
+}
+.vo-plugins-list{
+	flex: 1;
+	overflow-y: auto;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 10px;
+	padding-bottom: 4px;
+}
+.vo-plugin-card{
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 12px;
+	border-radius: 14px;
+	border: 1px solid rgba(255, 255, 255, 0.07);
+	background: rgba(255, 255, 255, 0.04);
+}
+.vo-plugin-card.vo-off{opacity: .55}
+.vo-plugin-card-head{
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+}
+.vo-plugin-name{
+	font-size: 13px;
+	font-weight: 600;
+	color: #f4eee7;
+}
+.vo-plugin-badge{
+	font-size: 10px;
+	letter-spacing: .06em;
+	text-transform: uppercase;
+	color: #c58b6f;
+}
+.vo-plugin-id{
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 10.5px;
+	color: #8f857c;
+}
+.vo-plugin-desc{
+	flex: 1;
+	font-size: 11.5px;
+	line-height: 1.45;
+	color: #b3a89d;
+}
+.vo-plugin-card-actions{
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 2px;
+}
+.vo-plugin-run{
+	height: 30px;
+	padding: 0 14px;
+	border: 0;
+	border-radius: 10px;
+	background: linear-gradient(180deg, #ff6a3d, #ff4b1f);
+	color: #20120c;
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.vo-plugin-toggle{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11.5px;
+	color: #b3a89d;
+	cursor: pointer;
+}
+.vo-plugins-empty{
+	grid-column: 1 / -1;
+	padding: 30px 0;
+	text-align: center;
+	color: #9c9187;
+	font-size: 12.5px;
+}
+
+@media screen and (max-width: 700px){
+	.vo-plugins{align-items: flex-end}
+	.vo-plugins-panel{
+		width: 100%;
+		height: 88vh;
+		border-radius: 20px 20px 0 0;
+		padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+	}
+	.vo-plugins-list{grid-template-columns: 1fr}
+	.vo-plugin-run{height: 36px}
+}
+
+/* Ajuda > Sobre: license note */
+.vo-license-note{
+	max-width: 460px;
+	font-size: 11.5px;
+	line-height: 1.5;
+	color: #b3a89d;
+}
+
+/* component.css recolours toolbar icons with `button img{filter:var(--menu-icons-filter)}`.
+   Asset cards are buttons too, so real photos came out looking like negatives. */
+.vo-assets .vo-asset-thumb img,
+.vo-assets .vo-asset img{
+	filter: none;
+}
+/* monochrome SVG icons are black line art: they still need the theme's icon filter */
+.vo-assets .vo-asset-thumb img.vo-asset-icon{
+	filter: var(--menu-icons-filter);
+}
+
+.vo-asset-fallback{
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 64px;
+	font-size: 20px;
+	font-weight: 600;
+	color: #8a7f74;
+	background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 6px, transparent 6px 12px);
+}
+
+/* ===== Assets docked side panel (default) ===== */
+body.vo-assets-docked .wrapper{
+	grid-template-columns: auto 1fr auto 320px;
+}
+.vo-assets.vo-docked{
+	position: static;
+	inset: auto;
+	grid-column: 4;
+	grid-row: 1 / -1;
+	display: flex;
+	align-items: stretch;
+	justify-content: stretch;
+	background: linear-gradient(180deg, rgba(16, 12, 10, 0.98), rgba(10, 8, 7, 0.98));
+	border-left: 1px solid var(--vo-glass-line-strong);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	z-index: 3;
+}
+.vo-assets.vo-docked .vo-assets-panel{
+	width: 100%;
+	height: 100%;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: none;
+}
+.vo-assets.vo-docked .vo-assets-grid{
+	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+	gap: 8px;
+	padding: 4px 12px 14px;
+}
+.vo-assets.vo-docked .vo-assets-tabs,
+.vo-assets.vo-docked .vo-assets-controls,
+.vo-assets.vo-docked .vo-assets-head{
+	padding-left: 12px;
+	padding-right: 12px;
+}
+.vo-assets-mode{
+	width: 32px;
+	height: 32px;
+	margin-right: 6px;
+	border-radius: 50%;
+	border: 1px solid var(--vo-glass-line);
+	background: rgba(255, 255, 255, 0.07);
+	color: #f2ece5;
+	font-size: 15px;
+	line-height: 1;
+	cursor: pointer;
+}
+.vo-assets-head{
+	gap: 8px;
+}
+
+/* ===== light mode: the whole UI is the same palette, inverted =====
+   One switch, no second palette to keep in sync. The app root and the site header are inverted,
+   and every piece of real content (photos, canvas, video, asset thumbnails) is inverted back, so
+   images keep their true colors. Stroke SVG icons follow the theme, photos never do.
+   The filter goes on the app root, not on body: a filter on body makes it a containing block and
+   the grid loses its height. */
+body.theme-light{
+	/* the wrapper is transparent in places, so the page itself has to be light */
+	background: #f2ece5;
+}
+body.theme-light .wrapper,
+body.theme-light .alertify-notifier,
+body.theme-light .alertify{
+	/* invert alone turns every ember accent cyan; the 180deg hue turn brings the
+	   palette back to orange/green, so the light theme keeps the brand */
+	filter: invert(1) hue-rotate(180deg);
+}
+body.theme-light .wrapper img,
+body.theme-light .wrapper video,
+body.theme-light .wrapper canvas,
+body.theme-light .wrapper picture,
+body.theme-light .wrapper #canvas_minipaint_overlay,
+body.theme-light .wrapper .vo-asset-thumb img{
+	filter: invert(1) hue-rotate(180deg);
+}
+/* stroke icons already carry the theme filter: keep both steps in order */
+body.theme-light .wrapper .vo-assets .vo-asset-thumb img.vo-asset-icon{
+	filter: invert(1) hue-rotate(180deg) var(--menu-icons-filter);
+}
+
+/* the site header keeps its own palette in light mode: the invert step reads badly on it,
+   so it gets explicit light colors instead */
+body.theme-light #vo_header{
+	filter: invert(1) hue-rotate(180deg);
+	/* the inverse of the cream the app chrome shows once inverted */
+	background: #0d131a;
+	border-bottom: 1px solid var(--vo-line);
+}
+/* the wolf is content: invert it back so it keeps the site's ember orange */
+body.theme-light #vo_header .vo-mark{
+	filter: invert(1) hue-rotate(180deg);
+}
+
+/* The filter on .wrapper makes it a containing block, so the fixed menu bar inside it is positioned
+   against the wrapper. The wrapper also clips (overflow: hidden), so the bar cannot be pushed above
+   it with a negative margin: instead the wrapper starts at the header and reserves a row for the bar. */
+body.theme-light .wrapper{
+	top: var(--vo-header-h);
+	padding-top: 30px;
+}
+body.theme-light .main_menu,
+body.theme-light .mobile_menu{
+	top: 0;
+}
+@media screen and (max-width: 700px), screen and (pointer: coarse) and (max-height: 520px){
+	body.theme-light .wrapper{
+		padding-top: 50px;
+	}
+}
+
+/* the canvas is content: the UI inversion must not touch it */
+body.theme-light #canvas_minipaint,
+body.theme-light #canvas_minipaint_overlay,
+body.theme-light #canvas_minipaint_background,
+body.theme-light .canvas_minipaint_overlay{
+	filter: invert(1);
+}
+
+/* ===== one chrome: site header + menu bar + toolbar read as a single surface =====
+   The header, the menu row and the attribute bar share one background and have no seam between
+   them; the only line is the one under the whole block. */
+body.theme-vulcan .vo-header{
+	background: #0b0908;
+	border-bottom: 0;
+}
+body.theme-vulcan .main_menu > ul.menu_bar{
+	background: #0b0908;
+	border-bottom: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+body.theme-vulcan .submenu{
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	border-bottom: 1px solid var(--vo-line);
+	background: #0b0908;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+/* in light mode the bars live inside the inverted root, so the same dark values render light */
+body.theme-light .main_menu > ul.menu_bar{
+	background: #0b0908;
+	border-bottom: 0;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+body.theme-light .submenu{
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+	border-bottom: 1px solid #211e1b;
+	background: #0b0908;
+	box-shadow: none;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+
+/* ---- elastic slider (port of ElasticSlider: spring fill, rubber stretch) ---- */
+input[type="range"].vo-es-source{
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.elastic-slider{
+	--elastic-slider-track: rgba(255, 255, 255, 0.13);
+	--elastic-slider-range: var(--vo-ember);
+	--elastic-slider-content: var(--vo-cream);
+	--elastic-slider-fill-content: #170a05;
+	--elastic-slider-thumb: #ffffff;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	flex: 1 1 auto;
+	width: 100%;
+	min-width: 64px;
+	color: inherit;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+}
+
+.elastic-slider__body{
+	display: flex;
+	flex: 1;
+	align-items: center;
+	width: 100%;
+	min-height: 0;
+}
+
+.elastic-slider__hit{
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	min-width: 0;
+	height: var(--elastic-slider-hit, 26px);
+	outline: none;
+	cursor: grab;
+	touch-action: none;
+}
+
+.elastic-slider__hit[data-dragging]{
+	cursor: grabbing;
+}
+
+.elastic-slider__hit:focus-visible .elastic-slider__track{
+	outline: 2px solid var(--vo-ember);
+	outline-offset: 3px;
+}
+
+.elastic-slider__track{
+	position: relative;
+	flex-shrink: 0;
+	width: 100%;
+	height: 6px;
+	overflow: hidden;
+	border-radius: var(--elastic-slider-radius, 999px);
+	background: var(--elastic-slider-track);
+	box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.45);
+	will-change: transform;
+}
+
+.elastic-slider__range{
+	position: absolute;
+	inset: 0;
+	background: var(--elastic-slider-range);
+	box-shadow: 0 0 10px rgba(255, 75, 31, 0.35);
+	clip-path: inset(0 100% 0 0);
+}
+
+.elastic-slider__thumb{
+	position: absolute;
+	top: 50%;
+	left: 0;
+	width: var(--elastic-slider-thumb-size, 18px);
+	height: var(--elastic-slider-thumb-size, 18px);
+	margin-top: calc(var(--elastic-slider-thumb-size, 18px) / -2);
+	margin-left: calc(var(--elastic-slider-thumb-size, 18px) / -2);
+	border-radius: 999px;
+	background: var(--elastic-slider-thumb);
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28), 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+	pointer-events: none;
+	will-change: transform;
+}
+
+.elastic-slider__bubble{
+	position: absolute;
+	bottom: calc(50% + var(--elastic-slider-bubble-offset, 14px));
+	left: 0;
+	padding: 3px 7px;
+	border-radius: 8px;
+	background: var(--elastic-slider-range);
+	font-size: 11px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+	white-space: nowrap;
+	opacity: 0;
+	transform-origin: 50% 100%;
+	pointer-events: none;
+	z-index: 6;
+	will-change: transform, opacity;
+}
+
+.elastic-slider__bubble-text{
+	color: var(--elastic-slider-fill-content);
+}
+
+/* the light theme inverts the whole root, so the slider needs no separate palette */
+body.theme-vulcan input[type="range"].vo-es-source{
+	display: none;
+}
+
+
+/* ===== macOS style header: the app's menus on the left, the site's identity on the right =====
+   The menu bar is moved into the header at runtime (vulcan-header.js). One bar, two zones:
+   app on the left, brand and navigation on the right, with the action buttons at the far edge. */
+body.vo-menubar-in-header{
+	padding-top: var(--vo-header-h);
+}
+body.vo-menubar-in-header .wrapper{
+	top: var(--vo-header-h);
+}
+@media (pointer: coarse) and (min-width: 701px){
+	body.vo-menubar-in-header{
+		padding-top: var(--vo-header-h);
+	}
+	body.vo-menubar-in-header .wrapper{
+		top: var(--vo-header-h);
+	}
+}
+
+#vo_header{
+	gap: 2px;
+}
+#vo_header > .main_menu{
+	position: static;
+	order: 1;
+	display: flex;
+	align-items: center;
+	height: 100%;
+	min-width: 0;
+	margin: 0 auto 0 0;
+	z-index: auto;
+}
+#vo_header > .main_menu > ul.menu_bar{
+	display: flex;
+	align-items: center;
+	height: 100%;
+	gap: 1px;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+}
+#vo_header > .main_menu > ul.menu_bar > li{
+	height: auto;
+	overflow: visible;
+}
+#vo_header > .main_menu > ul.menu_bar > li > a{
+	height: 28px;
+	padding: 0 9px;
+	border-radius: 7px;
+	font-size: 12.5px;
+	font-weight: 500;
+	letter-spacing: .005em;
+	color: #d7cfc7;
+}
+#vo_header > .main_menu > ul.menu_bar > li > a:hover{
+	background: rgba(255, 255, 255, 0.1);
+	color: #ffffff;
+	box-shadow: none;
+}
+#vo_header > .main_menu > ul.menu_bar > li > a[aria-expanded="true"]{
+	background: rgba(255, 255, 255, 0.15);
+	color: #ffffff;
+	box-shadow: none;
+}
+#vo_header > .main_menu > ul.menu_bar > li > a:focus-visible{
+	outline: 2px solid var(--vo-ember);
+	outline-offset: -2px;
+}
+
+/* identity on the right: a quiet divider, the brand, then the breadcrumb */
+body.vo-menubar-in-header .vo-brand{
+	order: 0;
+	padding-right: 12px;
+	padding-left: 0;
+	border-right: 1px solid #3a2c24;
+	border-left: 0;
+}
+body.vo-menubar-in-header .vo-crumb{
+	order: 3;
+	padding-left: 2px;
+}
+body.vo-menubar-in-header .vo-actions{
+	order: 4;
+	margin-left: 10px;
+}
+
+/* the toolbar keeps the wolf as its mark instead of the old green miniPaint logo */
+body.theme-vulcan .submenu .logo:after{
+	background-image: url('images/vo-wolf.svg');
+	background-size: 20px auto;
+	filter: none;
+	opacity: 0.95;
+}
+
+/* the toolbar mark is content: keep the wolf ember in light mode too */
+body.theme-light .submenu .logo:after{
+	filter: invert(1);
+}
+
+/* with the menu bar inside the header there is no separate row to reserve, in either theme */
+body.vo-menubar-in-header .wrapper,
+body.theme-light.vo-menubar-in-header .wrapper{
+	padding-top: 0;
+}
+
+/* ---- assets head: title left, expand and close grouped at the right edge ---- */
+.vo-assets-head{
+	gap: 10px;
+}
+.vo-assets-actions{
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: auto;
+	flex: 0 0 auto;
+}
+.vo-assets-mode,
+.vo-assets-close{
+	display: grid;
+	place-items: center;
+	padding: 0;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	border: 1px solid var(--vo-glass-line);
+	background: rgba(255, 255, 255, 0.07);
+	color: #f2ece5;
+	cursor: pointer;
+	transition: background .15s ease, border-color .15s ease, transform .12s ease;
+}
+.vo-assets-mode{
+	margin-right: 0;
+	font-size: inherit;
+}
+.vo-assets-mode svg,
+.vo-assets-close svg{
+	width: 16px;
+	height: 16px;
+	display: block;
+}
+.vo-assets-mode:hover,
+.vo-assets-close:hover{
+	background: rgba(255, 255, 255, 0.14);
+	border-color: var(--vo-glass-line-strong);
+}
+.vo-assets-mode:active,
+.vo-assets-close:active{
+	transform: scale(.94);
+}
+
+/* ---- checkboxes and radios: Vulcanic, not the browser default ---- */
+body.theme-vulcan input[type="checkbox"],
+body.theme-vulcan input[type="radio"]{
+	-webkit-appearance: none;
+	appearance: none;
+	width: 18px;
+	height: 18px;
+	flex: 0 0 auto;
+	margin: 0 7px 0 0;
+	vertical-align: -4px;
+	border: 1.5px solid rgba(255, 255, 255, 0.38);
+	border-radius: 6px;
+	background-color: rgba(255, 255, 255, 0.05);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+	cursor: pointer;
+	transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease, transform .1s ease;
+}
+body.theme-vulcan input[type="radio"]{
+	border-radius: 50%;
+}
+body.theme-vulcan input[type="checkbox"]:hover,
+body.theme-vulcan input[type="radio"]:hover{
+	border-color: rgba(255, 255, 255, 0.62);
+}
+body.theme-vulcan input[type="checkbox"]:active,
+body.theme-vulcan input[type="radio"]:active{
+	transform: scale(.9);
+}
+body.theme-vulcan input[type="checkbox"]:checked{
+	border-color: var(--vo-ember);
+	background-color: var(--vo-ember);
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23150a05' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E");
+	background-size: 13px 13px;
+	background-position: center;
+	background-repeat: no-repeat;
+	box-shadow: 0 0 0 3px rgba(255, 75, 31, 0.2), inset 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+body.theme-vulcan input[type="radio"]:checked{
+	border-color: var(--vo-ember);
+	background-image: radial-gradient(circle at 50% 50%, var(--vo-ember) 0 4.5px, transparent 5px);
+	box-shadow: 0 0 0 3px rgba(255, 75, 31, 0.2), inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+body.theme-vulcan input[type="checkbox"]:focus-visible,
+body.theme-vulcan input[type="radio"]:focus-visible{
+	outline: none;
+	box-shadow: var(--vo-focus-ring);
+}
+body.theme-vulcan input[type="checkbox"]:disabled,
+body.theme-vulcan input[type="radio"]:disabled{
+	opacity: .45;
+	cursor: default;
+}
+
+/* the light theme keeps hue through the filter now, so the checkbox needs no
+   second invert; dialogs are light on their own */
+
+/* the assets toggle reads as one row, with the box on the left */
+.vo-assets-toggle{
+	gap: 8px;
+}
+.vo-assets-toggle input[type="checkbox"]{
+	margin-right: 0;
+}
+
+/* the same button expands and comes back: in the big window it points inward */
+.vo-assets-mode svg{
+	transition: transform .18s ease;
+}
+.vo-assets.vo-modal .vo-assets-mode svg{
+	transform: rotate(180deg);
+}
+
+/* ---- glide select (port of GlideSelect: chip trigger, pop menu, gliding pill) ---- */
+select.gs-source{
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+	appearance: none;
+	-webkit-appearance: none;
+}
+.gs-root{
+	position: relative;
+	display: inline-flex;
+	vertical-align: middle;
+	--gs-surface: rgba(255, 255, 255, 0.07);
+	--gs-menu-surface: #17120f;
+	--gs-highlight: rgba(255, 75, 31, 0.18);
+	--gs-text: var(--vo-cream);
+	--gs-accent: var(--vo-ember);
+	--gs-line: var(--vo-glass-line-strong);
+}
+.gs-trigger{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	height: var(--gs-chip, 30px);
+	margin: 0;
+	padding: 0 7px 0 10px;
+	border: 1px solid var(--gs-line);
+	border-radius: var(--gs-inner-radius, 6px);
+	background: var(--gs-surface);
+	color: var(--gs-text);
+	font-family: inherit;
+	font-size: var(--gs-font, 12.5px);
+	font-weight: 500;
+	line-height: 1;
+	cursor: pointer;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color .12s ease, border-color .12s ease, transform .16s cubic-bezier(.23, 1, .32, 1);
+}
+.gs-trigger:hover,
+.gs-root[data-open] .gs-trigger{
+	background: rgba(255, 255, 255, 0.12);
+	border-color: rgba(255, 255, 255, 0.32);
+}
+.gs-trigger:active{ transform: scale(.98); }
+.gs-trigger:focus-visible{
+	outline: none;
+	box-shadow: var(--vo-focus-ring);
+	border-color: var(--vo-ember);
+}
+.gs-label{
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	text-align: left;
+}
+.gs-root[data-empty] .gs-label{ opacity: .6; }
+.gs-root[data-swap] .gs-label{ animation: gs-swap 160ms ease; }
+@keyframes gs-swap{ from{ opacity: .55; filter: blur(1.5px); } }
+.gs-caret{
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 12px;
+	height: 12px;
+	color: rgba(255, 255, 255, 0.55);
+	transition: transform .2s cubic-bezier(.23, 1, .32, 1);
+}
+.gs-caret svg{ width: 12px; height: 12px; display: block; }
+.gs-root[data-open] .gs-caret{ transform: rotate(180deg); }
+.gs-menu{
+	position: fixed;
+	z-index: 9000;
+	padding: 4px;
+	border: 1px solid var(--gs-line);
+	border-radius: var(--gs-radius, 9px);
+	background: var(--gs-menu-surface, #17120f);
+	color: var(--gs-text, #f8f5f0);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+	opacity: 0;
+	transform: scale(.95);
+	transform-origin: top left;
+	transition: opacity var(--gs-pop, 180ms) cubic-bezier(.23, 1, .32, 1), transform var(--gs-pop, 180ms) cubic-bezier(.23, 1, .32, 1);
+	pointer-events: none;
+}
+.gs-menu[data-side="top"]{ transform-origin: bottom left; }
+.gs-menu[data-state="open"]{ opacity: 1; transform: scale(1); pointer-events: auto; }
+.gs-list{ position: relative; display: grid; gap: 1px; touch-action: none; }
+.gs-pill{
+	position: absolute;
+	top: 0;
+	left: 0;
+	right: 0;
+	height: var(--gs-row, 30px);
+	border-radius: var(--gs-inner-radius, 6px);
+	background: var(--gs-highlight, rgba(255, 75, 31, 0.18));
+	opacity: 0;
+	pointer-events: none;
+	transition: transform var(--gs-glide, 220ms) cubic-bezier(.23, 1, .32, 1), opacity 150ms ease;
+}
+.gs-option{
+	position: relative;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	height: var(--gs-row, 30px);
+	padding: 0 8px 0 10px;
+	border-radius: var(--gs-inner-radius, 6px);
+	color: var(--gs-text, #f8f5f0);
+	font-size: var(--gs-font, 12.5px);
+	font-weight: 500;
+	cursor: pointer;
+	user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: background-color .15s ease;
+}
+.gs-option[aria-selected="true"]{ background: rgba(255, 75, 31, 0.12); }
+.gs-list[data-live] .gs-option[aria-selected="true"]{ background: transparent; }
+.gs-option[data-disabled]{ opacity: .45; cursor: default; }
+.gs-option-label{
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.gs-tick{
+	display: grid;
+	place-items: center;
+	flex: 0 0 auto;
+	width: 13px;
+	height: 13px;
+	color: var(--gs-accent, #ff4b1f);
+	visibility: hidden;
+}
+.gs-tick svg{ width: 13px; height: 13px; display: block; }
+.gs-option[aria-selected="true"] .gs-tick{ visibility: visible; }
+body.theme-vulcan .attributes .gs-root{ --gs-chip: 26px; }
+
+/* the menu lives on body while open: in light mode it is inverted on its own, and the orange
+   parts are inverted back so they stay Vulcanic instead of turning blue */
+body.theme-light .gs-menu{ filter: invert(1) hue-rotate(180deg); }
+body.theme-light .gs-menu .gs-pill,
+body.theme-light .gs-menu .gs-tick{ filter: invert(1) hue-rotate(180deg); }
+
+/* ---- scrub field (port of ScrubField: drag sideways to change a number) ---- */
+.scrub{
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	height: var(--scrub-h, 26px);
+	min-width: var(--scrub-w, 96px);
+	border: 1px solid var(--vo-glass-line-strong);
+	border-radius: var(--scrub-radius, 6px);
+	background: rgba(0, 0, 0, 0.34);
+	cursor: ew-resize;
+	overflow: visible;
+	user-select: none;
+	-webkit-user-select: none;
+	touch-action: none;
+	transition: border-color .14s ease, box-shadow .14s ease;
+}
+.scrub:hover{
+	border-color: rgba(255, 255, 255, 0.34);
+}
+.scrub[data-dragging]{
+	border-color: var(--vo-ember);
+	box-shadow: var(--vo-focus-ring);
+}
+.scrub-fill{
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	transform-origin: 0 50%;
+	transform: scaleX(0);
+	background: linear-gradient(90deg, rgba(255, 75, 31, 0.28), rgba(255, 75, 31, 0.12));
+	pointer-events: none;
+	transition: transform .18s ease;
+}
+.scrub-chip{
+	position: relative;
+	display: flex;
+	align-items: center;
+	width: 100%;
+	height: 100%;
+	padding: 0 7px;
+	transition: transform .18s cubic-bezier(.23, 1, .32, 1);
+}
+.scrub-chip[data-over="true"] .scrub-input{
+	color: var(--vo-ember);
+}
+.scrub-input{
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: var(--vo-cream);
+	font-size: var(--scrub-font, 12px);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: left;
+	cursor: ew-resize;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+input[type="number"].scrub-input::-webkit-outer-spin-button,
+input[type="number"].scrub-input::-webkit-inner-spin-button{
+	-webkit-appearance: none;
+	appearance: none;
+	display: none;
+	margin: 0;
+}
+input[type="number"].scrub-input{
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+.scrub-input:focus{
+	cursor: text;
+	outline: none;
+}
+.scrub-ghost{
+	position: absolute;
+	top: 3px;
+	left: 0;
+	padding: 1px 5px;
+	border-radius: 5px;
+	background: var(--vo-ember);
+	color: #150a05;
+	font-size: 10px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .12s ease;
+	z-index: 3;
+}
+.scrub-ghost[data-on]{
+	opacity: 1;
+}
+
+/* ---- squish switch (port of SquishSwitch: spring thumb, stretch while travelling) ---- */
+input[type="checkbox"].ss-source{
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+.ss-root{
+	display: inline-flex;
+	align-items: center;
+	vertical-align: middle;
+	--ss-track: rgba(255, 255, 255, 0.16);
+	--ss-track-on: var(--vo-ember);
+	--ss-thumb-color: #f3ece4;
+	--ss-thumb-on: #ffffff;
+}
+.ss-switch{
+	position: relative;
+	display: inline-block;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	touch-action: pan-y;
+	-webkit-tap-highlight-color: transparent;
+}
+.ss-switch::after{ content: ""; position: absolute; inset: -8px; }
+.ss-root[data-held] .ss-switch{ cursor: grabbing; }
+.ss-track{
+	display: block;
+	position: relative;
+	width: var(--ss-w, 44px);
+	height: var(--ss-h, 24px);
+	border-radius: var(--ss-r, 12px);
+	background: var(--ss-track);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
+	transition: background-color var(--ss-fade, 320ms) ease;
+}
+.ss-root[data-on] .ss-track{
+	background: var(--ss-track-on);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 12px rgba(255, 75, 31, 0.35);
+}
+.ss-thumb{
+	position: absolute;
+	top: var(--ss-inset, 3px);
+	left: 0;
+	width: var(--ss-thumb, 18px);
+	height: var(--ss-thumb, 18px);
+	border-radius: var(--ss-thumb-r, 9px);
+	background: var(--ss-thumb-color);
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+	transform-origin: 50% 50%;
+	will-change: transform;
+	transition: background-color var(--ss-fade, 320ms) ease;
+}
+.ss-root[data-on] .ss-thumb{ background: var(--ss-thumb-on); }
+.ss-switch:focus-visible .ss-track{ outline: 2px solid var(--vo-ember); outline-offset: 3px; }
+
+
+/* the brand lives in the header now: no second mark at the start of the toolbar */
+body.theme-vulcan .submenu .logo,
+body.theme-vulcan .submenu a.logo{
+	display: none;
+}
+
+/* ============================================================================
+   No white rings, and surfaces with tone + texture
+   Two fixes that share one idea: an outline is not a surface. Controls get a
+   border in their own track tone and only light up orange when they are on;
+   every panel gets a second tone and a grain, so neither theme is flat.
+   ============================================================================ */
+
+:root{
+	/* fractal noise, desaturated: reads as paper grain at 180px, as film grain on glass */
+	--vo-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
+	/* a hairline hatch, only visible where a panel is large and empty */
+	--vo-hatch: repeating-linear-gradient(135deg, rgba(255, 255, 255, .022) 0 1px, transparent 1px 6px);
+	/* the light that falls from the top of every panel */
+	--vo-sheen: linear-gradient(180deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, 0) 46%, rgba(0, 0, 0, .09));
+}
+
+/* ---- page ground: not one flat colour in either theme ---- */
+body.theme-vulcan{
+	background-color: #0b0a09;
+	background-image: var(--vo-hatch), var(--vo-noise);
+	background-size: auto, 180px 180px;
+	background-repeat: repeat, repeat;
+}
+body.theme-light{
+	background-color: #f4ece1;
+	background-image:
+		radial-gradient(120% 85% at 50% -12%, #fffaf4 0%, #f7efe4 46%, #eee4d6 100%),
+		var(--vo-noise);
+	background-size: auto, 180px 180px;
+	background-repeat: no-repeat, repeat;
+}
+
+/* ---- panels: two tones plus grain, in both themes ---- */
+body.theme-vulcan #popups .popup,
+body.theme-vulcan .main_menu,
+body.theme-vulcan .submenu,
+body.theme-vulcan .alertify .ajs-dialog{
+	background-image: var(--vo-noise), var(--vo-sheen);
+	background-size: 180px 180px, auto;
+	background-repeat: repeat, no-repeat;
+}
+body.theme-vulcan #popups .popup h2{
+	background-image: linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .12));
+}
+body.theme-vulcan .submenu{
+	background-image: var(--vo-noise), linear-gradient(180deg, rgba(255, 255, 255, .045), rgba(0, 0, 0, .16));
+}
+/* buttons and fields carry the same grain, a shade lighter at the top edge */
+body.theme-vulcan button,
+body.theme-vulcan input[type="button"],
+body.theme-vulcan .button{
+	background-image: linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(0, 0, 0, .07));
+}
+body.theme-vulcan input[type="text"],
+body.theme-vulcan input[type="number"],
+body.theme-vulcan select,
+body.theme-vulcan textarea{
+	background-image: linear-gradient(180deg, rgba(0, 0, 0, .18), rgba(0, 0, 0, .05));
+}
+
+/* ---- switches: track tone only, orange only when on ---- */
+.ss-root{
+	--ss-track: rgba(255, 255, 255, .085);
+	--ss-thumb-color: #ddd1c4;
+}
+.ss-track{
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), inset 0 1px 2px rgba(0, 0, 0, .45);
+}
+.ss-root[data-on] .ss-track{
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08), inset 0 1px 2px rgba(0, 0, 0, .2), 0 0 12px rgba(255, 75, 31, .32);
+}
+
+/* ---- checkboxes and radios: no white ring, subtle line, orange when picked ---- */
+body.theme-vulcan input[type="checkbox"],
+body.theme-vulcan input[type="radio"]{
+	border-width: 1px;
+	border-color: rgba(255, 255, 255, .14);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5);
+}
+body.theme-vulcan input[type="checkbox"]:hover,
+body.theme-vulcan input[type="radio"]:hover{
+	border-color: rgba(255, 255, 255, .26);
+}
+body.theme-vulcan input[type="checkbox"]:checked{
+	border-color: var(--vo-ember);
+	box-shadow: 0 0 0 2px rgba(255, 75, 31, .14), inset 0 1px 1px rgba(0, 0, 0, .2);
+}
+body.theme-vulcan input[type="radio"]:checked{
+	border-color: var(--vo-ember);
+	box-shadow: 0 0 0 2px rgba(255, 75, 31, .14), inset 0 1px 2px rgba(0, 0, 0, .35);
+}
+
+/* ============================================================================
+   Light mode: dialogs live outside .wrapper, so the invert never reached them
+   #popups is a direct child of body. In light mode that left every dialog dark
+   while its accents inverted to cyan. Dialogs get explicit warm light surfaces
+   instead, and the accent-cancel rules are scoped to the wrapper so they stop
+   double-inverting anything inside a dialog.
+   ============================================================================ */
+body.theme-light #popups .popup{
+	background-color: #f7f1e8;
+	background-image: var(--vo-noise), linear-gradient(180deg, rgba(255, 255, 255, .72), rgba(206, 193, 175, .30));
+	background-size: 180px 180px, auto;
+	background-repeat: repeat, no-repeat;
+	border: 1px solid #dccdba;
+	color: #2b211a;
+	box-shadow: 0 0 0 4000px rgba(52, 38, 26, .26), 0 26px 60px rgba(96, 74, 52, .26), inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+body.theme-light #popups .popup h2{
+	background-color: #fbf6ee;
+	background-image: var(--vo-noise), linear-gradient(180deg, #fdfaf4, #efe4d5);
+	background-size: 180px 180px, auto;
+	background-repeat: repeat, no-repeat;
+	border-bottom: 1px solid #e2d5c2;
+	color: #241a13;
+}
+body.theme-light #popups .popup,
+body.theme-light #popups .popup label,
+body.theme-light #popups .popup span,
+body.theme-light #popups .popup p,
+body.theme-light #popups .popup td,
+body.theme-light #popups .popup th{
+	color: #2b211a;
+}
+body.theme-light #popups .popup input[type="text"],
+body.theme-light #popups .popup input[type="number"],
+body.theme-light #popups .popup select,
+body.theme-light #popups .popup textarea{
+	background-color: #fffdf9;
+	background-image: linear-gradient(180deg, rgba(255, 255, 255, .9), rgba(226, 214, 197, .35));
+	border: 1px solid #dbcdb9;
+	color: #241a13;
+	box-shadow: inset 0 1px 2px rgba(120, 96, 70, .16);
+}
+body.theme-light #popups .popup .button,
+body.theme-light #popups .popup button{
+	background-color: #f4ece0;
+	background-image: linear-gradient(180deg, #fdf8f1, #eadfd0);
+	border: 1px solid #dbcbb7;
+	color: #33261c;
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+body.theme-light #popups .popup .buttons .button:first-child,
+body.theme-light #popups .popup .button.primary{
+	background-image: none;
+	background-color: var(--vo-ember);
+	border-color: var(--vo-ember);
+	color: #fff8f2;
+}
+/* the switch keeps its dark-palette parts inside a light dialog: retone the track */
+body.theme-light #popups .ss-root{
+	--ss-track: rgba(64, 44, 28, .20);
+	--ss-thumb-color: #ffffff;
+}
+body.theme-light #popups .ss-track{
+	box-shadow: inset 0 0 0 1px rgba(64, 44, 28, .10), inset 0 1px 2px rgba(120, 90, 60, .22);
+}
+
+/* light mode is a light colour scheme: native spin buttons, scrollbars and
+   default control faces must not stay dark */
+body.theme-light{
+	color-scheme: light;
+}
+body.theme-light #popups .popup input[type="checkbox"],
+body.theme-light #popups .popup input[type="radio"]{
+	border-color: rgba(64, 44, 28, .22);
+	background-color: #fffdf9;
+	box-shadow: inset 0 1px 2px rgba(120, 90, 60, .18);
+}
+body.theme-light #popups .popup input[type="checkbox"]:checked,
+body.theme-light #popups .popup input[type="radio"]:checked{
+	border-color: var(--vo-ember);
+}
+body.theme-light #popups .popup input[type="checkbox"]:checked{
+	background-color: var(--vo-ember);
+}
+
+/* ---- every panel carries the grain and a second tone, so neither theme is flat ----
+   The toolbar, the side panels, the layer rows and the menu bar are separate
+   surfaces in the layout; each one gets the grain plus its own top light. */
+body.theme-vulcan .block,
+body.theme-vulcan .sidebar_left,
+body.theme-vulcan .sidebar_right,
+body.theme-vulcan .attributes,
+body.theme-vulcan .main_menu,
+body.theme-vulcan .layers_list{
+	background-image: var(--vo-noise), linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(0, 0, 0, .10));
+	background-size: 180px 180px, auto;
+	background-repeat: repeat, no-repeat;
+}
+body.theme-vulcan .layers_list .item{
+	background-image: linear-gradient(180deg, rgba(255, 255, 255, .03), rgba(0, 0, 0, .05));
+}
+/* these panels sit inside .wrapper, so the light theme gets the grain for free:
+   adding a second light rule here would be inverted into a cold blue strip */
+
+/* ---- light mode: three distinct cream steps instead of one tone ----
+   The net effect of the light filter is "invert lightness, keep hue", so the
+   dark values here decide the light tones. Only the light theme reads these:
+   the AMOLED values above stay untouched. */
+body.theme-light{
+	--section-background-color: #0f0c0a;   /* -> lightest: panel bodies */
+	--area-background-color: #1d1712;      /* -> mid: toolbar and strips */
+	--block-background-color: #14100d;     /* -> between the two: cards */
+}
+
+/* ---- the switch is a <button>, so it was inheriting the Vulcanic button border:
+   that 1px light line around the pill is what read as a white ring ---- */
+body.theme-vulcan .ss-switch,
+body.theme-vulcan .ss-root .ss-switch{
+	background: transparent;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	padding: 0;
+}
+/* depth on the on state comes from the inset shadow and the ember glow, never a light ring */
+body.theme-vulcan .ss-root[data-on] .ss-track{
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, .28), 0 0 10px rgba(255, 75, 31, .26);
+}
+/* the checked radio is an ember dot in a track-toned ring, not a bright ring */
+body.theme-vulcan input[type="radio"]:checked{
+	border-color: rgba(255, 255, 255, .14);
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
+	background-image: radial-gradient(circle at 50% 50%, var(--vo-ember) 0 5px, transparent 5.5px);
+}
+body.theme-light #popups .popup input[type="radio"]:checked{
+	border-color: #dbcdb9;
+	background-color: #fffdf9;
+}
+
+/* ============================================================================
+   Steppers and bar ends
+   The number fields carried two chunky arrow buttons in their own bordered
+   column, which read as a separate control bolted on. Now the arrows are a slim
+   chevron column inside the same rounded field, quiet until you reach for them.
+   The menu strip stops with a straight cut at its right end: it gets a rounded
+   end instead.
+   ============================================================================ */
+body.theme-vulcan .ui_number_input{
+	border: 0;
+	border-radius: 0;
+	overflow: visible;
+}
+body.theme-vulcan .ui_number_input > .increase_number,
+body.theme-vulcan .ui_number_input > .decrease_number{
+	width: 15px;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	opacity: .34;
+	transition: opacity .12s ease, background-color .12s ease;
+}
+body.theme-vulcan .ui_number_input > .increase_number{
+	top: 2px;
+	bottom: calc(50% + 1px);
+	right: 1px;
+	border-radius: 0 4px 0 0;
+}
+body.theme-vulcan .ui_number_input > .decrease_number{
+	top: calc(50% + 1px);
+	bottom: 2px;
+	right: 1px;
+	border-radius: 0 0 4px 0;
+}
+body.theme-vulcan .ui_number_input:hover > .increase_number,
+body.theme-vulcan .ui_number_input:hover > .decrease_number{
+	opacity: .8;
+}
+body.theme-vulcan .ui_number_input > .increase_number:hover,
+body.theme-vulcan .ui_number_input > .decrease_number:hover{
+	opacity: 1;
+	background: rgba(255, 255, 255, .10);
+}
+body.theme-vulcan .ui_number_input > .increase_number::after{
+	border-left-width: 3.5px;
+	border-right-width: 3.5px;
+	border-bottom-width: 4px;
+	border-bottom-color: currentColor;
+}
+body.theme-vulcan .ui_number_input > .decrease_number::after{
+	border-left-width: 3.5px;
+	border-right-width: 3.5px;
+	border-top-width: 4px;
+	border-top-color: currentColor;
+}
+body.theme-vulcan .ui_number_input > .increase_number,
+body.theme-vulcan .ui_number_input > .decrease_number{
+	color: #cfc4b8;
+}
+/* the field and its arrows share one rounded shell */
+body.theme-vulcan .ui_number_input > .scrub{
+	min-width: 78px;
+	padding-right: 15px;
+}
+body.theme-vulcan .ui_number_input > .scrub .scrub-chip{
+	padding-right: 2px;
+}
+
+/* bar ends: no straight cut where the strip stops */
+body.vo-menubar-in-header .main_menu > ul.menu_bar,
+body.theme-vulcan .main_menu > ul.menu_bar{
+	border-radius: 0 14px 14px 0;
+}
+body.vo-menubar-in-header .submenu,
+body.theme-vulcan .submenu{
+	border-radius: 0 0 14px 0;
+}
+/* the grain sits on .main_menu and .submenu, and those cells end where the menu
+   items end: round their right end so the strip never stops with a straight cut */
+body.theme-vulcan .main_menu,
+body.theme-vulcan .submenu{
+	border-radius: 0 14px 14px 0;
+}
+
+/* ------------------------------------------------- "more" overflow control
+   The bar moves fields it cannot fit into a popup. It used to be a bare grey
+   button that hung outside the rounded bar and got clipped; now it is a chip in
+   the same language as the scrub fields, with the popup as a glass sheet. */
+:is(body.theme-vulcan, body.theme-light) .attributes .more{
+	margin-left: 6px;
+	flex: 0 0 auto;
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_button{
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	height: var(--scrub-h, 26px);
+	padding: 0 9px;
+	border: 1px solid var(--vo-glass-line-strong);
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.34);
+	color: var(--vo-cream);
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+	transition: border-color .14s ease, box-shadow .14s ease, background .14s ease;
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_button:after{
+	content: "";
+	width: 6px;
+	height: 6px;
+	border-right: 1.5px solid var(--vo-ember);
+	border-bottom: 1.5px solid var(--vo-ember);
+	transform: translateY(-2px) rotate(45deg);
+	transition: transform .16s ease;
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_button:hover{
+	border-color: rgba(255, 255, 255, 0.34);
+	background: rgba(255, 255, 255, 0.045);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_button[aria-expanded="true"]{
+	border-color: var(--vo-ember);
+	box-shadow: var(--vo-focus-ring);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_button[aria-expanded="true"]:after{
+	transform: translateY(1px) rotate(225deg);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup{
+	min-width: 236px;
+	max-width: 330px;
+	padding: 7px;
+	border: 1px solid var(--vo-glass-line-strong);
+	border-radius: var(--vo-r-sm, 10px);
+	background: rgba(16, 13, 11, 0.97);
+	-webkit-backdrop-filter: blur(22px) saturate(1.6);
+	backdrop-filter: blur(22px) saturate(1.6);
+	box-shadow: var(--vo-glass-shadow), inset 0 1px 0 var(--vo-glass-hi);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item{
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 6px 7px;
+	border-radius: 6px;
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item + .item{
+	border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item:hover{
+	background: rgba(255, 255, 255, 0.03);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item > label{
+	color: rgba(246, 240, 232, 0.74);
+	font-size: 11px;
+	letter-spacing: .02em;
+	white-space: nowrap;
+}
+
+/* ---- the action bar is a strip inside the submenu glass, not a card of its own ----
+   `.block` (which the bar also carries) gives every panel a backdrop-filter and
+   overflow:hidden. On the bar those two make it the containing block for the fixed
+   "More" popup, so the popup was positioned inside the 38px strip and clipped: it
+   never showed. Higher specificity than the .block rule, which comes later in the file. */
+body.theme-vulcan .submenu .block.attributes{
+	background: transparent;
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+	border: 0;
+	box-shadow: none;
+	margin-bottom: 0;
+	overflow: visible;
+	border-radius: var(--vo-r-sm);
+}
+
+/* toggle buttons that land in the popup sit alone in their row: the upstream off-state
+   glyph is a white X, which reads as "delete". Off is a muted dot, on is ember. */
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item > .ui_toggle_button{
+	flex: 1 1 auto;
+	justify-content: flex-start;
+	height: 28px;
+	text-align: left;
+	border-radius: 7px;
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item > .ui_toggle_button:before{
+	width: 1.9rem;
+	border-radius: 7px 0 0 7px;
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item > .ui_toggle_button[aria-pressed="false"]:before{
+	background-color: rgba(255, 255, 255, 0.05);
+	background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.42) 0 2.5px, transparent 3px);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item > .ui_toggle_button[aria-pressed="true"]{
+	border-color: var(--vo-ember);
+	color: var(--vo-cream);
+	background: rgba(255, 91, 31, 0.16);
+}
+:is(body.theme-vulcan, body.theme-light) .attributes .more_popup .item > .ui_toggle_button[aria-pressed="true"]:before{
+	background-color: var(--vo-ember);
+}
+
+/* ---------------------------------------------- Vulcanic Editor: shell surface
+   One document, two modes. The switch lives in the header, the start screen asks
+   which mode to open in, and board mode gets an honest placeholder until the
+   bridge with the board engine exists. */
+/* the header keeps its actions above the board placeholder and the start screen */
+.vo-header{
+	z-index: 45;
+}
+.vo-mode-switch{
+	display: inline-flex;
+	align-items: center;
+	gap: 2px;
+	padding: 2px;
+	border-radius: 999px;
+	background: rgba(0, 0, 0, 0.34);
+	border: 1px solid var(--vo-glass-line);
+}
+.vo-mode-option{
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	height: 26px;
+	padding: 0 10px;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	color: rgba(246, 240, 232, 0.62);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	cursor: pointer;
+	transition: color .14s ease, background .14s ease;
+}
+.vo-mode-option svg{
+	width: 14px;
+	height: 14px;
+	flex: 0 0 auto;
+}
+.vo-mode-option:hover{
+	color: var(--vo-cream);
+	background: rgba(255, 255, 255, 0.06);
+}
+.vo-mode-option[aria-pressed="true"]{
+	background: var(--vo-ember);
+	color: #170a05;
+}
+.vo-mode-option[aria-pressed="true"]:hover{
+	background: var(--vo-ember);
+	color: #170a05;
+}
+
+.vo-launcher{
+	position: fixed;
+	inset: 0;
+	display: none;
+	place-items: center;
+	padding: 24px;
+	z-index: 60;
+	background:
+		var(--vo-noise),
+		radial-gradient(120% 90% at 50% 0%, rgba(255, 91, 31, 0.10), transparent 60%),
+		rgba(8, 7, 6, 0.96);
+	background-size: 180px 180px, auto, auto;
+	-webkit-backdrop-filter: blur(18px) saturate(1.4);
+	backdrop-filter: blur(18px) saturate(1.4);
+}
+.vo-launcher.open{
+	display: grid;
+}
+.vo-launcher-panel{
+	width: min(780px, 100%);
+	padding: 26px;
+	border-radius: 18px;
+	border: 1px solid var(--vo-glass-line-strong);
+	background: var(--vo-glass);
+	background-image: var(--vo-noise), linear-gradient(180deg, rgba(255, 255, 255, .04), rgba(0, 0, 0, .12));
+	background-size: 180px 180px, auto;
+	box-shadow: var(--vo-glass-shadow), inset 0 1px 0 var(--vo-glass-hi);
+}
+.vo-launcher-head{
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin-bottom: 20px;
+}
+.vo-launcher-mark{
+	display: grid;
+	place-items: center;
+	width: 42px;
+	height: 42px;
+	flex: 0 0 auto;
+	border-radius: 12px;
+	background: var(--vo-ember);
+	color: #170a05;
+	font-size: 20px;
+	font-weight: 800;
+}
+.vo-launcher-title{
+	margin: 0;
+	font-size: 20px;
+	font-weight: 700;
+	color: var(--vo-cream);
+	letter-spacing: .01em;
+}
+.vo-launcher-sub{
+	margin: 4px 0 0;
+	font-size: 12.5px;
+	color: rgba(246, 240, 232, 0.62);
+}
+.vo-launcher-modes{
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+}
+.vo-mode-card{
+	display: grid;
+	gap: 8px;
+	padding: 16px;
+	text-align: left;
+	border-radius: 14px;
+	border: 1px solid var(--vo-glass-line);
+	background: rgba(255, 255, 255, 0.03);
+	color: var(--vo-cream);
+	cursor: pointer;
+	transition: border-color .14s ease, background .14s ease, transform .14s ease;
+}
+.vo-mode-card:hover,
+.vo-mode-card:focus-visible{
+	border-color: var(--vo-ember);
+	background: rgba(255, 91, 31, 0.10);
+	outline: none;
+}
+.vo-mode-card:active{
+	transform: translateY(1px);
+}
+.vo-card-icon{
+	display: grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	border-radius: 10px;
+	background: rgba(255, 91, 31, 0.14);
+	color: var(--vo-ember);
+}
+.vo-card-icon svg{
+	width: 18px;
+	height: 18px;
+}
+.vo-card-title{
+	font-size: 15px;
+	font-weight: 700;
+}
+.vo-card-text{
+	font-size: 12px;
+	line-height: 1.45;
+	color: rgba(246, 240, 232, 0.64);
+}
+.vo-launcher-foot{
+	margin: 16px 0 0;
+	font-size: 11.5px;
+	color: rgba(246, 240, 232, 0.5);
+}
+.vo-launcher-credits{
+	margin: 6px 0 0;
+	font-size: 10.5px;
+	letter-spacing: .02em;
+	color: rgba(246, 240, 232, 0.38);
+}
+
+.vo-board-placeholder{
+	position: fixed;
+	inset: var(--vo-header-h, 52px) 0 0 0;
+	display: none;
+	place-items: center;
+	padding: 24px;
+	z-index: 30;
+	background: rgba(8, 7, 6, 0.975);
+	background-image: var(--vo-noise), radial-gradient(120% 90% at 50% 0%, rgba(255, 91, 31, 0.08), transparent 60%);
+	background-size: 180px 180px, auto;
+}
+body.vo-mode-board .vo-board-placeholder{
+	display: grid;
+}
+.vo-board-inner{
+	max-width: 460px;
+	text-align: center;
+	color: var(--vo-cream);
+}
+.vo-board-inner .vo-card-icon{
+	margin: 0 auto 12px;
+}
+.vo-board-inner h2{
+	margin: 0 0 8px;
+	font-size: 17px;
+	font-weight: 700;
+}
+.vo-board-inner p{
+	margin: 0 0 16px;
+	font-size: 12.5px;
+	line-height: 1.5;
+	color: rgba(246, 240, 232, 0.66);
+}
+.vo-board-back{
+	height: 32px;
+	padding: 0 14px;
+	border-radius: 8px;
+	border: 1px solid var(--vo-glass-line-strong);
+	background: rgba(255, 255, 255, 0.04);
+	color: var(--vo-cream);
+	font-size: 12px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.vo-board-back:hover{
+	border-color: var(--vo-ember);
+}
+
+/* the breadcrumb and the mode switch cannot both fit next to the menus */
+@media (max-width: 1240px){
+	.vo-crumb{
+		display: none;
+	}
+}
+
+@media (max-width: 700px){
+	.vo-launcher-modes{
+		grid-template-columns: 1fr;
+	}
+	.vo-launcher-panel{
+		padding: 18px;
+		border-radius: 16px;
+	}
+	.vo-launcher-title{
+		font-size: 17px;
+	}
+	.vo-mode-label{
+		display: none;
+	}
+	.vo-mode-option{
+		padding: 0 8px;
+	}
+}
+
+/* ---- light theme: cream, not an inverted dark screen ----
+   The start screen and the board placeholder live on body, outside .wrapper, so they
+   do not get the theme inversion and need their own light values. */
+body.theme-light .vo-launcher{
+	background:
+		var(--vo-noise),
+		radial-gradient(120% 90% at 50% 0%, rgba(255, 91, 31, 0.10), transparent 60%),
+		rgba(247, 243, 236, 0.96);
+	background-size: 180px 180px, auto, auto;
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+body.theme-light .vo-launcher-panel{
+	border-color: rgba(24, 18, 14, 0.10);
+	background: #fdfbf7;
+	background-image: var(--vo-noise), linear-gradient(180deg, #ffffff, #f4efe6);
+	background-size: 180px 180px, auto;
+	box-shadow: 0 24px 60px rgba(60, 45, 30, 0.16), inset 0 1px 0 #ffffff;
+}
+body.theme-light .vo-launcher-title{
+	color: #1a1512;
+}
+body.theme-light .vo-launcher-sub,
+body.theme-light .vo-card-text{
+	color: rgba(26, 21, 18, 0.62);
+}
+body.theme-light .vo-launcher-foot{
+	color: rgba(26, 21, 18, 0.52);
+}
+body.theme-light .vo-launcher-credits{
+	color: rgba(26, 21, 18, 0.40);
+}
+body.theme-light .vo-mode-card{
+	border-color: rgba(24, 18, 14, 0.10);
+	background: #ffffff;
+	background-image: linear-gradient(180deg, #ffffff, #faf6ef);
+	color: #1a1512;
+	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 16px rgba(60, 45, 30, 0.06);
+}
+body.theme-light .vo-mode-card:hover,
+body.theme-light .vo-mode-card:focus-visible{
+	border-color: var(--vo-ember);
+	background: #fff8f4;
+}
+body.theme-light .vo-card-icon{
+	background: rgba(255, 91, 31, 0.12);
+	color: #d8430f;
+}
+body.theme-light .vo-mode-switch{
+	background: rgba(24, 18, 14, 0.05);
+	border-color: rgba(24, 18, 14, 0.10);
+}
+body.theme-light .vo-mode-option{
+	color: rgba(26, 21, 18, 0.60);
+}
+body.theme-light .vo-mode-option:hover{
+	color: #1a1512;
+	background: rgba(24, 18, 14, 0.06);
+}
+body.theme-light .vo-mode-option[aria-pressed="true"],
+body.theme-light .vo-mode-option[aria-pressed="true"]:hover{
+	background: var(--vo-ember);
+	color: #ffffff;
+}
+body.theme-light .vo-board-placeholder{
+	background: #f7f3ec;
+	background-image: var(--vo-noise), radial-gradient(120% 90% at 50% 0%, rgba(255, 91, 31, 0.08), transparent 60%);
+	background-size: 180px 180px, auto;
+}
+body.theme-light .vo-board-inner{
+	color: #1a1512;
+}
+body.theme-light .vo-board-inner p{
+	color: rgba(26, 21, 18, 0.64);
+}
+body.theme-light .vo-board-back{
+	border-color: rgba(24, 18, 14, 0.14);
+	background: #ffffff;
+	color: #1a1512;
+}
+
+/* the menu bar, the identity and the actions share one strip: below 1340px the menus
+   tighten instead of running under the icons (and under the new mode switch) */
+@media (max-width: 1340px){
+	body.vo-menubar-in-header #vo_header .main_menu > ul.menu_bar > li > a{
+		padding-left: 8px;
+		padding-right: 8px;
+		font-size: 12.5px;
+	}
+}
+@media (max-width: 1180px){
+	body.vo-menubar-in-header #vo_header .main_menu > ul.menu_bar > li > a{
+		padding-left: 6px;
+		padding-right: 6px;
+		font-size: 12px;
+	}
+	#vo_header{
+		gap: 0;
+	}
+}
+@media (max-width: 1200px){
+	body.vo-menubar-in-header #vo_header .main_menu > ul.menu_bar > li > a{
+		padding-left: 5px;
+		padding-right: 5px;
+		font-size: 11.5px;
+	}
+	#vo_header .vo-actions .vo-ic{
+		width: 32px;
+	}
+}
+@media (max-width: 1050px){
+	body.vo-menubar-in-header #vo_header .main_menu > ul.menu_bar > li > a{
+		padding-left: 4px;
+		padding-right: 4px;
+		font-size: 11px;
+	}
+	/* the mark alone carries the identity when the strip is this tight */
+	body.vo-menubar-in-header .vo-brand .vo-word{
+		display: none;
+	}
+	body.vo-menubar-in-header .vo-brand{
+		padding-right: 6px;
+	}
+}
+/* the menu strip sizes to its items: without this it gets squeezed at mid widths and
+   the last menus are clipped even though the header still has free space */
+body.vo-menubar-in-header #vo_header .main_menu{
+	flex: 0 0 auto;
+	min-width: 0;
+}
+
+/* board mode: Excalidraw lives in its own layer inside the board panel */
+.vo-board-canvas{
+	position: absolute;
+	inset: 0;
+}
+.vo-board-placeholder.mounted .vo-board-inner{
+	display: none;
+}
+.vo-board-placeholder.mounted{
+	background: #0b0a09;
+	background-image: none;
+	padding: 0;
+	display: block;
+}
+body.theme-light .vo-board-placeholder.mounted{
+	background: #f7f3ec;
+}
+
+/* the mode picker is the product's front door: no app chrome behind it, the header
+   and the phone docks come back as soon as a mode is chosen */
+body.vo-launcher-open .vo-header,
+body.vo-launcher-open .vo-topdock,
+body.vo-launcher-open .vo-bottomdock{
+	display: none;
+}
+
+/* the Photopea shortcut belongs to the raster mode; the board has no use for it */
+body.vo-mode-board .vo-photopea{
+	display: none;
+}

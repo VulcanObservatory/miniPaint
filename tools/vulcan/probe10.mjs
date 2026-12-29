@@ -1,0 +1,20 @@
+import { chromium } from '@playwright/test';
+import fs from 'fs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const p = await c.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'load' });
+await p.waitForFunction(() => window.miniPaint && window.Layers, null, { timeout: 20000 });
+await p.waitForTimeout(1200);
+const res = await p.evaluate(() => {
+	const d = document.createElement('div');
+	d.style.cssText = 'position:fixed;left:0;top:100px;width:390px;height:120px;z-index:9999;background-color:#080706;background-image:radial-gradient(circle at center, rgba(239,234,226,0.26) 0 1.2px, rgba(0,0,0,0) 1.6px);background-size:18px 18px;';
+	document.body.appendChild(d);
+	const m = document.getElementById('middle_area');
+	return { midRect: m.getBoundingClientRect().top, midImage: getComputedStyle(m).backgroundImage.slice(0, 90) };
+});
+console.log(JSON.stringify(res));
+await p.waitForTimeout(300);
+const buf = await p.screenshot({ clip: { x: 0, y: 140, width: 80, height: 50 } });
+fs.writeFileSync('/tmp/p10.png', buf);
+await b.close();

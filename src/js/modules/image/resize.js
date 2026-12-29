@@ -65,8 +65,10 @@ class Image_resize_class {
 		var settings = {
 			title: 'Resize',
 			params: [
-				{name: "width", title: "Width:", value: '', placeholder: width, comment: units},
-				{name: "height", title: "Height:", value: '', placeholder: height, comment: units},
+				// fields start at the current size: an untouched Ok resizes to the same size
+				// instead of failing with "Missing at least 1 size parameter."
+				{name: "width", title: "Width:", value: width, placeholder: width, comment: units},
+				{name: "height", title: "Height:", value: height, placeholder: height, comment: units},
 				{name: "width_percent", title: "Width:", value: '', placeholder: 100, comment: "%"},
 				{name: "height_percent", title: "Height:", value: '', placeholder: 100, comment: "%"},
 				{name: "keep_proportions", title: "Keep proportions:", value: true},
@@ -235,6 +237,10 @@ class Image_resize_class {
 		var new_size = this.get_new_size(params, box.width, box.height);
 		if (isNaN(new_size.width) || isNaN(new_size.height)) {
 			alertify.error('Missing at least 1 size parameter.');
+			return false;
+		}
+		// same size as it already is: nothing to do, and no "layer(s) skipped" noise
+		if (new_size.width === Math.round(box.width) && new_size.height === Math.round(box.height)) {
 			return false;
 		}
 		var ignore_locks = resize_all;

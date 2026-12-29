@@ -15,6 +15,9 @@ const TITLES = {
 	hue_saturation: 'Hue / Saturation',
 	exposure: 'Exposure',
 	color_balance: 'Color Balance',
+	invert: 'Invert',
+	posterize: 'Posterize',
+	brightness_contrast: 'Brightness / Contrast',
 };
 
 //select value in Hue / Saturation dialog -> color range key
@@ -62,6 +65,18 @@ class Layer_adjustment_class {
 
 	color_balance() {
 		return this.add('color_balance');
+	}
+
+	invert() {
+		return this.add('invert');
+	}
+
+	posterize() {
+		return this.add('posterize');
+	}
+
+	brightness_contrast() {
+		return this.add('brightness_contrast');
 	}
 
 	/**
@@ -464,6 +479,22 @@ class Layer_adjustment_class {
 				range('exposure', 'Exposure', -5, 5, 0.05),
 				range('offset', 'Offset', -0.5, 0.5, 0.005),
 				range('gamma', 'Gamma', 0.1, 5, 0.01),
+			];
+		}
+		if (kind == 'invert') {
+			return [
+				{ title: '', html: '<div class="trn">Turns every color into its opposite. No settings.</div>' },
+			];
+		}
+		if (kind == 'posterize') {
+			return [
+				range('levels', 'Levels', 2, 32),
+			];
+		}
+		if (kind == 'brightness_contrast') {
+			return [
+				range('brightness', 'Brightness', -100, 100),
+				range('contrast', 'Contrast', -100, 100),
 			];
 		}
 		//color balance

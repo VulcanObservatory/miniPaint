@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const errs = [];
+page.on('console', m => { if (m.type() === 'error') errs.push(m.text().slice(0,300)); });
+page.on('pageerror', e => errs.push('PAGEERROR ' + String(e).slice(0,400)));
+page.on('response', r => { if (r.status() >= 400) errs.push('HTTP ' + r.status() + ' ' + r.url()); });
+await page.goto('http://127.0.0.1:8899/', { waitUntil: 'networkidle' });
+await page.waitForTimeout(3000);
+console.log('ERRS', JSON.stringify(errs, null, 1));
+console.log('STATE', JSON.stringify(await page.evaluate(() => ({ va: typeof window.VulcanApp, ranges: document.querySelectorAll('input[type=range]').length, canvas: !!document.querySelector('canvas') }))));
+await browser.close();

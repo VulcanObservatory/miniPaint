@@ -10,6 +10,7 @@ import './../css/component.css';
 import './../css/layout.css';
 import './../css/menu.css';
 import './../css/print.css';
+import './../css/vulcan.css';
 import './../../node_modules/alertifyjs/build/css/alertify.min.css';
 //js
 import app from './app.js';
@@ -25,6 +26,14 @@ import Base_document_file_class from './core/base-document-file.js';
 import Base_embed_class from './core/base-embed.js';
 import Base_touch_class from './core/base-touch.js';
 import Base_shortcuts_class from './core/base-shortcuts.js';
+import Vulcan_header_class from './core/vulcan-header.js';
+import Vulcan_editor_shell_class from './core/vulcan-editor-shell.js';
+import Plugin_manager_class from './core/plugin-manager.js';
+import Vulcan_windows_class from './core/vulcan-windows.js';
+import { startElasticSliders } from './libs/elastic-slider-mount.js';
+import { startGlideSelects } from './libs/glide-select-mount.js';
+import { startScrubFields } from './libs/scrub-field-mount.js';
+import { startSquishSwitches } from './libs/squish-switch-mount.js';
 import File_open_class from './modules/file/open.js';
 import File_save_class from './modules/file/save.js';
 import * as Actions from './actions/index.js';
@@ -63,6 +72,7 @@ window.addEventListener('load', function (e) {
 	app.Shortcuts = Shortcuts;
 
 	// Register as global for quick or external access
+	window.VulcanApp = app; // automation and plugin entry point
 	window.Layers = Layers;
 	window.AppConfig = config;
 	window.State = Base_state;
@@ -75,5 +85,23 @@ window.addEventListener('load', function (e) {
 	// Render all
 	GUI.init();
 	Layers.init();
+
+	// Observatorio do Vulcao: integrated header + plugin engine
+	app.Plugins = new Plugin_manager_class();
+	app.Plugins.init();
+	app.VulcanHeader = new Vulcan_header_class();
+	app.VulcanHeader.init();
+	// Vulcanic Editor: the product opens in one of two modes over the same document
+	app.VulcanShell = new Vulcan_editor_shell_class();
+	app.VulcanShell.init();
+	app.VulcanWindows = new Vulcan_windows_class();
+	app.VulcanWindows.init();
+
+	// every range input becomes an elastic slider (mounts again as panels re-render)
+	startElasticSliders();
+	startGlideSelects();
+	startScrubFields();
+	startSquishSwitches();
+
 	app.Embed.set_ready();
 }, false);

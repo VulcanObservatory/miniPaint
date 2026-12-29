@@ -1,0 +1,17 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+const fails = [];
+p.on('requestfailed', (r) => fails.push(r.url().slice(0, 90) + ' :: ' + r.failure()?.errorText));
+p.on('response', (r) => { if (/iconify/.test(r.url()) && r.status() >= 400) fails.push(r.status() + ' ' + r.url().slice(0, 90)); });
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'networkidle' });
+await p.evaluate(() => { window.VulcanApp.GUI.modules['assets/browser'].assets(); });
+await p.waitForTimeout(300);
+await p.fill('.vo-assets-search', 'gato');
+await p.keyboard.press('Enter');
+await p.waitForFunction(() => /resultados/.test(document.querySelector('.vo-assets-status').textContent), { timeout: 60000 });
+await p.waitForTimeout(4000);
+const imgs = await p.evaluate(() => [...document.querySelectorAll('.vo-asset-thumb img')].slice(0, 20).map((i) => ({ cls: i.className, complete: i.complete, nw: i.naturalWidth, src: i.src.slice(0, 60) })));
+console.log(JSON.stringify(imgs.slice(10, 16), null, 1));
+console.log('failures:', fails.slice(0, 5));
+await b.close();

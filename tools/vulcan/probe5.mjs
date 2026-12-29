@@ -1,0 +1,13 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const p = await c.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'load' });
+await p.waitForFunction(() => window.miniPaint && window.Layers, null, { timeout: 20000 });
+await p.waitForTimeout(1500);
+const box = await p.evaluate(() => { const c2 = document.getElementById('canvas_minipaint'); const r = c2.getBoundingClientRect(); return { top: r.top, left: r.left, w: r.width, h: r.height, cssTop: getComputedStyle(c2).top, transform: getComputedStyle(c2).transform }; });
+console.log(JSON.stringify(box));
+await p.evaluate(() => { document.getElementById('canvas_minipaint').style.visibility = 'hidden'; });
+await p.waitForTimeout(300);
+await p.screenshot({ path: '/tmp/nocanvas.png' });
+await b.close();

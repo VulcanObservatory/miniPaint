@@ -1,0 +1,34 @@
+import { chromium } from '@playwright/test';
+import fs from 'fs';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const p = await c.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'load' });
+await p.waitForFunction(() => window.miniPaint && window.Layers, null, { timeout: 20000 });
+await p.waitForTimeout(1200);
+await p.evaluate(async () => {
+	const cv = document.createElement('canvas');
+	cv.width = 1080; cv.height = 1350;
+	const ctx = cv.getContext('2d');
+	const g = ctx.createLinearGradient(0, 0, 1080, 1350);
+	g.addColorStop(0, '#ff4b1f'); g.addColorStop(1, '#0b0a09');
+	ctx.fillStyle = g; ctx.fillRect(0, 0, 1080, 1350);
+	await window.miniPaint.open(cv, { name: 'post.png' });
+});
+await p.waitForTimeout(1400);
+const shot = async (label) => {
+	const buf = await p.screenshot({ clip: { x: 0, y: 150, width: 60, height: 40 } });
+	fs.writeFileSync('/tmp/p8-' + label + '.png', buf);
+};
+await shot('base');
+await p.evaluate(() => { document.getElementById('canvas_minipaint').style.visibility = 'hidden'; });
+await p.waitForTimeout(200);
+await shot('no-main-canvas');
+await p.evaluate(() => { document.getElementById('canvas_minipaint').style.visibility = ''; const o = document.getElementById('canvas_minipaint_overlay'); if (o) o.style.visibility = 'hidden'; });
+await p.waitForTimeout(200);
+await shot('no-overlay');
+await p.evaluate(() => { const o = document.getElementById('canvas_minipaint_overlay'); if (o) o.style.visibility = ''; const g = document.getElementById('canvas_minipaint_background'); if (g) g.style.visibility = 'hidden'; });
+await p.waitForTimeout(200);
+await shot('no-bg-grid');
+console.log('done');
+await b.close();

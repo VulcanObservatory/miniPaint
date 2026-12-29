@@ -1,0 +1,24 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => window.VulcanApp && window.VulcanApp.GUI, null, { timeout: 20000 });
+await p.waitForTimeout(1200);
+const toasts = () => p.evaluate(() => [...document.querySelectorAll('.alertify .ajs-message, .alertify-notifier .ajs-message')].map((e) => e.textContent.trim()));
+// draw a stroke on the canvas first
+const cv = await p.$('#canvas_minipaint');
+const box = await cv.boundingBox();
+await p.mouse.move(box.x + 200, box.y + 150);
+await p.mouse.down();
+await p.mouse.move(box.x + 320, box.y + 220, { steps: 12 });
+await p.mouse.up();
+await p.waitForTimeout(600);
+const layers = await p.evaluate(() => window.VulcanApp.Layers.get_layers().map((l) => ({ name: l.name, type: l.type, w: l.width, h: l.height })));
+await p.evaluate(() => window.VulcanApp.GUI.modules['image/resize'].resize());
+await p.waitForTimeout(600);
+const field = await p.$('#popups .popup #pop_data_width');
+await field.click(); await field.type('640');
+await p.click('#popups .popup .buttons .button');
+await p.waitForTimeout(1500);
+console.log(JSON.stringify({ layers, toasts: await toasts(), size: await p.evaluate(() => [window.VulcanApp.Config.WIDTH, window.VulcanApp.Config.HEIGHT]) }, null, 1));
+await b.close();

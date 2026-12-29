@@ -15,7 +15,11 @@ module.exports = {
 	resolve: {
 		extensions: ['.js', '.css'],
 		alias: {
-			Utilities: path.resolve(__dirname, './../node_modules/')
+			Utilities: path.resolve(__dirname, './../node_modules/'),
+			//Excalidraw imports roughjs through subpaths its package exports do not map
+			'roughjs/bin/rough': path.resolve(__dirname, 'node_modules/roughjs/bin/rough.js'),
+			'roughjs/bin/generator': path.resolve(__dirname, 'node_modules/roughjs/bin/generator.js'),
+			'roughjs/bin/math': path.resolve(__dirname, 'node_modules/roughjs/bin/math.js')
 		}
 	},
 	module: {

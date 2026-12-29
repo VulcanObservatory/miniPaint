@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => window.VulcanApp && window.VulcanApp.GUI, null, { timeout: 20000 });
+await p.waitForTimeout(1600);
+await p.screenshot({ path: '/downloads/minipaint-vulcan/corner-dark.png', clip: { x: 700, y: 0, width: 360, height: 66 } });
+await p.evaluate(() => window.VulcanApp.GUI.change_theme('light'));
+await p.waitForTimeout(700);
+await p.screenshot({ path: '/downloads/minipaint-vulcan/corner-light.png', clip: { x: 700, y: 0, width: 360, height: 66 } });
+await b.close();

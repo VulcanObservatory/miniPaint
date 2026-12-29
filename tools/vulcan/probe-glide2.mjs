@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(900);
+const before = await p.evaluate(() => [...document.querySelectorAll('.gs-root')].map(r => { const b = r.getBoundingClientRect(); const s = r.previousElementSibling; return { id: s.id, label: r.querySelector('.gs-label').textContent, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width) }; }));
+console.log('ROOTS', JSON.stringify(before));
+await p.click('.gs-root:first-of-type .gs-trigger').catch(async () => { await p.locator('.gs-trigger').first().click(); });
+await p.waitForTimeout(400);
+const st = await p.evaluate(() => {
+  const m = document.querySelector('.gs-menu');
+  if (!m) return null;
+  const r = m.getBoundingClientRect();
+  const cs = getComputedStyle(m);
+  const rows = [...m.querySelectorAll('.gs-option')].slice(0, 3).map(x => ({ t: x.textContent.trim(), h: Math.round(x.getBoundingClientRect().height) }));
+  return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), op: cs.opacity, bg: cs.backgroundColor, rows };
+});
+console.log('MENU', JSON.stringify(st));
+await p.screenshot({ path: '/downloads/minipaint-vulcan/glide-open-full.png' });
+await b.close();

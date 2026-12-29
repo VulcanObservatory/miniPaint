@@ -4,7 +4,7 @@ var config = {};
 
 config.TRANSPARENCY = false;
 config.TRANSPARENCY_TYPE = 'squares'; //squares, green, grey
-config.LANG = 'en';
+config.LANG = 'pt';
 config.WIDTH = null;
 config.HEIGHT = null;
 config.SIZE_LOCKED = false; //true if user chose document size: opened images do not shrink canvas
@@ -45,6 +45,7 @@ config.ai_models = {};
 
 //requires styles in reset.css
 config.themes = [
+	'vulcan', //Observatorio do Vulcao: AMOLED black, ember accents (default)
 	'dark',
 	'grey',
 	'light',

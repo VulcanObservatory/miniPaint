@@ -341,6 +341,11 @@ const menuDefinition = [
 				target: 'image/resize.resize'
 			},
 			{
+				name: 'Redimensionar por costura',
+				ellipsis: true,
+				target: 'image/seam_carve.seam_carve'
+			},
+			{
 				name: 'AI Upscale',
 				ellipsis: true,
 				target: 'image/upscale.upscale'
@@ -601,6 +606,20 @@ const menuDefinition = [
 						name: 'Color Balance',
 						ellipsis: true,
 						target: 'layer/adjustment.color_balance'
+					},
+					{
+						name: 'Brightness / Contrast',
+						ellipsis: true,
+						target: 'layer/adjustment.brightness_contrast'
+					},
+					{
+						name: 'Invert',
+						target: 'layer/adjustment.invert'
+					},
+					{
+						name: 'Posterize',
+						ellipsis: true,
+						target: 'layer/adjustment.posterize'
 					},
 					{
 						divider: true
@@ -896,6 +915,61 @@ const menuDefinition = [
 						divider: true
 					},
 					{
+						name: 'Distort',
+						children: [
+							{
+								name: 'Bulge / Pinch',
+								ellipsis: true,
+								target: 'effects/pinch.pinch'
+							},
+							{
+								name: 'Sphere',
+								ellipsis: true,
+								target: 'effects/sphere.sphere'
+							},
+							{
+								name: 'Ripple',
+								ellipsis: true,
+								target: 'effects/ripple.ripple'
+							},
+							{
+								name: 'Wave',
+								ellipsis: true,
+								target: 'effects/wave.wave'
+							},
+							{
+								name: 'Polar Coordinates',
+								ellipsis: true,
+								target: 'effects/polar.polar'
+							},
+						]
+					},
+					{
+						name: 'Offset and sharpen',
+						children: [
+							{
+								name: 'High Pass',
+								ellipsis: true,
+								target: 'effects/high_pass.high_pass'
+							},
+							{
+								name: 'Offset',
+								ellipsis: true,
+								target: 'effects/offset.offset'
+							},
+							{
+								name: 'Minimum / Maximum',
+								ellipsis: true,
+								target: 'effects/minmax.minmax'
+							},
+						]
+					},
+					{
+						name: 'Vibrance',
+						ellipsis: true,
+						target: 'effects/vibrance.vibrance'
+					},
+					{
 						name: 'Oil',
 						ellipsis: true,
 						target: 'effects/oil.oil'
@@ -986,6 +1060,16 @@ const menuDefinition = [
 	{
 		name: 'Tools',
 		children: [
+			{
+				name: 'Assets',
+				ellipsis: true,
+				target: 'assets/browser.assets'
+			},
+			{
+				name: 'Python',
+				ellipsis: true,
+				target: 'tools/python.python'
+			},
 			{
 				name: 'Sprites',
 				target: 'tools/sprites.sprites'
@@ -1125,6 +1209,21 @@ const menuDefinition = [
 						name: 'Türkçe',
 						target: 'tools/translate.translate',
 						parameter: 'tr',
+					}
+				]
+			},
+			{
+				name: 'Plugins',
+				children: [
+					{
+						name: 'Plugins do Vulcao',
+						ellipsis: true,
+						target: 'tools/plugins.plugins'
+					},
+					{
+						name: 'Instalar plugin de URL',
+						ellipsis: true,
+						target: 'tools/plugins.install'
 					}
 				]
 			},

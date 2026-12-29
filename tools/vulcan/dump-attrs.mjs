@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const c = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+const p = await c.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'load' });
+await p.waitForFunction(() => window.miniPaint && window.Layers, null, { timeout: 20000 });
+await p.waitForTimeout(1200);
+await p.evaluate(() => window.VulcanApp.GUI.modules['tools/brush'].brush());
+await p.waitForTimeout(600);
+console.log(await p.evaluate(() => document.getElementById('action_attributes').outerHTML.slice(0, 2500)));
+await b.close();

@@ -392,19 +392,39 @@ class GUI_tools_class {
 		}
 		container.appendChild(more);
 		const popup = more.lastElementChild;
-		while (container.scrollWidth > container.clientWidth) {
+		//measure where the button really ends instead of relying on scrollWidth alone:
+		//flex children shrink, so scrollWidth can report "fits" while the button still hangs
+		//outside the bar and gets clipped by the rounded panel
+		const fits = () => {
+			const box = container.getBoundingClientRect();
+			return more.getBoundingClientRect().right <= box.right + 1;
+		};
+		while (!fits()) {
 			const item = more.previousElementSibling;
 			if (item == null || !item.classList.contains('item')) {
 				break;
 			}
 			popup.prepend(item);
 			//parts of one control stay together
-			while (popup.firstElementChild.classList.contains('joined') && more.previousElementSibling.classList.contains('item')) {
+			while (popup.firstElementChild.classList.contains('joined') && more.previousElementSibling && more.previousElementSibling.classList.contains('item')) {
 				popup.prepend(more.previousElementSibling);
 			}
 		}
 		more.firstElementChild.addEventListener('click', () => this.toggle_more(!this.more_open));
 		this.toggle_more(this.more_open === true);
+		//translated labels, loaded fonts and select options settle after this pass and widen
+		//the fields, which is what used to leave the button hanging outside the bar
+		if (this._more_settle !== true) {
+			this._more_settle = true;
+			const settle = () => this.layout_attributes();
+			[80, 350, 900].forEach((delay) => setTimeout(settle, delay));
+			if (document.fonts && document.fonts.ready) {
+				document.fonts.ready.then(settle);
+			}
+			setTimeout(() => {
+				this._more_settle = false;
+			}, 1100);
+		}
 	}
 
 	toggle_more(open) {
@@ -425,6 +445,20 @@ class GUI_tools_class {
 
 	set_bar_events() {
 		window.addEventListener('resize', () => this.layout_attributes());
+		//the bar's width is calc(100% - 125px), so panels, the brand and the rulers can
+		//change it without a window resize: re-measure whenever the width itself changes
+		if (typeof ResizeObserver != 'undefined') {
+			let last_width = 0;
+			const observer = new ResizeObserver((entries) => {
+				const width = Math.round(entries[0].contentRect.width);
+				if (width == last_width || width == 0) {
+					return;
+				}
+				last_width = width;
+				this.layout_attributes();
+			});
+			observer.observe(document.getElementById('action_attributes'));
+		}
 		document.addEventListener('pointerdown', (event) => {
 			//dialog can be opened from popup, e.g. colors
 			if (this.more_open && !event.target.closest('.more, #popups')) {

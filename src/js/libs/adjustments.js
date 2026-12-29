@@ -10,6 +10,9 @@
  *   be without ranges.
  * - exposure: {exposure, offset, gamma}
  * - color_balance: {shadows_red, shadows_green, shadows_blue, midtones_*, highlights_*, preserve_luminosity}
+ * - invert: {} (no values)
+ * - posterize: {levels}
+ * - brightness_contrast: {brightness, contrast}
  *
  * compile_adjustment() turns data into a small program: lookup tables + HSL change + luminosity restore. Same
  * program is run by WebGL shader (adjustments-gl.js) and by apply_adjustment() here (fallback and reference),
@@ -63,6 +66,15 @@ export function get_default_data(kind) {
 			}
 		}
 		data.preserve_luminosity = true;
+	}
+	else if (kind == 'invert') {
+		//nothing to set
+	}
+	else if (kind == 'posterize') {
+		data.levels = 4;
+	}
+	else if (kind == 'brightness_contrast') {
+		Object.assign(data, { brightness: 0, contrast: 0 });
 	}
 	else {
 		throw new Error('Unknown adjustment: ' + kind);
@@ -246,6 +258,15 @@ export function compile_adjustment(data) {
 	}
 	else if (data.kind == 'exposure') {
 		functions.fill(exposure_function(data));
+	}
+	else if (data.kind == 'invert') {
+		functions.fill(invert_function());
+	}
+	else if (data.kind == 'posterize') {
+		functions.fill(posterize_function(data.levels));
+	}
+	else if (data.kind == 'brightness_contrast') {
+		functions.fill(brightness_contrast_function(data));
 	}
 	else if (data.kind == 'color_balance') {
 		functions = ['red', 'green', 'blue'].map((channel) => color_balance_function(data, channel));
@@ -462,6 +483,22 @@ export function get_auto_levels(histogram, { per_channel = true, midtones = 0.5,
 }
 
 //color functions, all colors are arrays of 3 values 0-1. Same functions are in shader.
+
+function invert_function() {
+	return (x) => 1 - clamp(x);
+}
+
+function posterize_function(levels) {
+	var steps = Math.max(2, Math.round(number(levels, 4)));
+	return (x) => Math.round(clamp(x) * (steps - 1)) / (steps - 1);
+}
+
+function brightness_contrast_function(values) {
+	var brightness = clamp(number(values.brightness, 0), -100, 100) / 100;
+	//0 -> 1, +100 -> 4x, -100 -> 0.25x
+	var factor = Math.pow(2, clamp(number(values.contrast, 0), -100, 100) / 50);
+	return (x) => clamp((x - 0.5) * factor + 0.5 + brightness);
+}
 
 function luminosity(c) {
 	return 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2];

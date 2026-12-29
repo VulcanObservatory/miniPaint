@@ -1,0 +1,34 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
+const p = await ctx.newPage();
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => window.VulcanApp && window.VulcanApp.GUI, null, { timeout: 20000 });
+await p.waitForTimeout(1600);
+const toasts = () => p.evaluate(() => [...document.querySelectorAll('.alertify .ajs-message, .alertify-notifier .ajs-message')].map((e) => e.textContent.trim()));
+const size = () => p.evaluate(() => [window.VulcanApp.Config.WIDTH, window.VulcanApp.Config.HEIGHT]);
+const dom = await p.evaluate(() => {
+  const bar = document.querySelector('.attributes');
+  const nums = [...bar.querySelectorAll('input[type="number"]')].map((n) => ({ cls: n.className, scrub: !!n.closest('.scrub'), min: n.getAttribute('min'), max: n.getAttribute('max') }));
+  const parent = bar.parentElement;
+  const sib = [...parent.children].map((c) => c.tagName.toLowerCase() + '.' + (c.className || '').toString().slice(0, 30));
+  const xs = [...document.querySelectorAll('.submenu button, .attributes button, .submenu a, .attributes a')].filter((e) => /✕|×|✖|x$/i.test(e.textContent.trim()) || /close/i.test(e.className)).map((e) => e.outerHTML.slice(0, 220));
+  return { nums, sib, xs: xs.slice(0, 3) };
+});
+const bar = await p.$('.attributes');
+const bb = await bar.boundingBox();
+const clip = { x: bb.x, y: bb.y, width: Math.min(bb.width, 1000), height: bb.height };
+await p.screenshot({ path: '/downloads/minipaint-vulcan/bar2-dark.png', clip });
+await p.evaluate(() => window.VulcanApp.GUI.change_theme('light'));
+await p.waitForTimeout(700);
+await p.screenshot({ path: '/downloads/minipaint-vulcan/bar2-light.png', clip });
+await p.evaluate(() => window.VulcanApp.GUI.change_theme('vulcan'));
+await p.waitForTimeout(500);
+// untouched Ok on the resize dialog must now be a real no-op
+await p.evaluate(() => window.VulcanApp.GUI.modules['image/resize'].resize());
+await p.waitForTimeout(600);
+const before = await size();
+await p.click('#popups .popup .buttons .button');
+await p.waitForTimeout(1200);
+console.log(JSON.stringify({ dom, before, after: await size(), toasts: await toasts() }, null, 1));
+await b.close();

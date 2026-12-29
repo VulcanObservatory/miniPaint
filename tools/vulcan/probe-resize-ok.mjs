@@ -1,0 +1,20 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto('http://127.0.0.1:8899/', { waitUntil: 'domcontentloaded' });
+await p.waitForFunction(() => window.VulcanApp && window.VulcanApp.GUI, null, { timeout: 20000 });
+await p.waitForTimeout(1200);
+const toasts = () => p.evaluate(() => [...document.querySelectorAll('.alertify .ajs-message, .alertify-notifier .ajs-message')].map((e) => e.textContent.trim()));
+await p.evaluate(() => window.VulcanApp.GUI.modules['image/resize'].resize());
+await p.waitForTimeout(700);
+const before = await p.evaluate(() => ({ w: window.VulcanApp.Config.WIDTH, h: window.VulcanApp.Config.HEIGHT }));
+// type a width in the real field, the way a person would
+const field = await p.$('#popups .popup #pop_data_width');
+await field.click();
+await field.type('640');
+await p.waitForTimeout(200);
+await p.click('#popups .popup .buttons .button');
+await p.waitForTimeout(1500);
+const after = await p.evaluate(() => ({ w: window.VulcanApp.Config.WIDTH, h: window.VulcanApp.Config.HEIGHT }));
+console.log(JSON.stringify({ before, after, toasts: await toasts() }, null, 1));
+await b.close();
